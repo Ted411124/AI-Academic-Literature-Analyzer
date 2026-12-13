@@ -53,7 +53,7 @@ from app.services.analysis_service import (
 )
 from app.services.analysis_validator import EvidenceValidationError, validate_report_against_document
 from app.services.report_service import ReportPersistenceError, save_report, load_report
-from app.services.ollama_service import OllamaService
+from app.services.ollama_service import OllamaService, OllamaServiceError
 
 logger = logging.getLogger(__name__)
 
@@ -74,8 +74,8 @@ error_file_handler.setFormatter(
 
 logger.addHandler(error_file_handler)
 
-# Gemini ?????????? API Client??????????? API?
-ollama_service = OllamaService()
+# 本機 Ollama 分析服務 (使用 qwen3.5:4b，零付費原則)
+ollama_service = OllamaService(model="qwen3.5:4b")
 analysis_service.executor = ollama_service.analyze_literature
 
 # 應用程式實例初始化
@@ -209,6 +209,39 @@ async def system_info():
         single_upload_only=True,
         zero_cost_compliant=True,
     )
+
+
+@app.get(
+    "/api/demo/report",
+    response_model=AnalysisReport,
+    summary="載入預先驗證的離線示範報告",
+    responses={
+        404: {"description": "尚未放置示範報告"},
+        500: {"description": "示範報告讀取或 Schema 驗證失敗"},
+    },
+)
+def get_demo_report():
+    """Load a bundled static report; this route never invokes an AI executor."""
+    path = config.DEMO_REPORT_PATH
+    if not path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="目前尚未放置經審核的示範報告，請稍後再試。",
+        )
+    try:
+        return AnalysisReport.model_validate_json(path.read_text(encoding="utf-8"))
+    except ValidationError as exc:
+        logger.exception("靜態示範報告未通過 AnalysisReport Schema：%s", path.name)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="示範報告格式無效，無法載入。",
+        ) from exc
+    except OSError as exc:
+        logger.exception("靜態示範報告讀取失敗：%s", path.name)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="示範報告讀取失敗，無法載入。",
+        ) from exc
 
 
 # -------------------------------------------------------------
@@ -476,14 +509,18 @@ async def submit_analysis_request(request: AnalysisRequest):
                     language = report_metadata.detected_language.value
                     if language in {LanguageCode.EN, LanguageCode.JA}:
                         root["label_original"] = report_metadata.title.value
+                        if not root.get("label_tw") or root.get("label_tw") == "論文標題":
+                            root["label_tw"] = report_metadata.title.value
                     elif language in {LanguageCode.ZH_CN, LanguageCode.ZH_TW}:
                         root["label_original"] = None
+                        if language == LanguageCode.ZH_TW or not root.get("label_tw") or root.get("label_tw") == "論文標題":
+                            root["label_tw"] = report_metadata.title.value
                 report = AnalysisReport.model_validate(candidate_data)
                 if report.mode != request.analysis_mode or report.topic != request.topic:
                     raise ValueError("分析報告模式或主題與原始請求不一致。")
                 validate_report_against_document(report, document)
             except (ValidationError, EvidenceValidationError, TypeError, ValueError) as exc:
-                logger.exception("[REPORT_VALIDATION_DIAG] ????????????????")
+                logger.exception("[REPORT_VALIDATION_DIAG] 分析候選報告未通過驗收：%s", exc)
                 raise AnalysisReportRejectedError("分析候選報告未通過驗收。") from exc
 
             save_report(report)
@@ -541,6 +578,15 @@ async def submit_analysis_request(request: AnalysisRequest):
                     message="分析報告保存失敗，請稍後重試。",
                 ).model_dump(),
             )
+        except OllamaServiceError as exc:
+            logger.warning("本機 Ollama 分析失敗：%s (%s)", request.document_id, exc)
+            return JSONResponse(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                content=ErrorResponse(
+                    error_code="ANALYSIS_EXECUTION_FAILED",
+                    message=str(exc),
+                ).model_dump(),
+            )
         except Exception as exc:
             logger.exception("分析工作失敗：%s", request.document_id)
             raise HTTPException(
@@ -586,6 +632,24 @@ def _paper_metadata_from_review(review) -> PaperMetadata:
         publication_year=convert(review.publication_year),
         detected_language=convert(review.detected_language),
     )
+
+@app.get(
+    "/api/analysis/{document_id}/progress",
+    summary="查詢目前分析工作之即時進度",
+)
+async def get_analysis_progress(document_id: str):
+    """Return live in-memory progress for an active analysis task."""
+    return analysis_service.get_progress(document_id)
+
+
+@app.get(
+    "/api/ollama/status",
+    summary="檢查本機 Ollama 服務與模型是否就緒",
+)
+async def get_ollama_status():
+    """Check whether local Ollama is reachable and the configured model exists."""
+    return await run_in_threadpool(ollama_service.check_status)
+
 
 @app.get(
     "/api/reports/{report_id}",

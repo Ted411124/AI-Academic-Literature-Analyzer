@@ -49,6 +49,7 @@ htmlcov/
 logs/
 
 # 6. 上傳暫存檔案與暫時分析結果 (Temporary Uploads & Results)
+storage/
 storage/temp_uploads/
 storage/temp_results/
 temp/
@@ -109,3 +110,9 @@ desktop.ini
 *.bak
 *.restore-check
 *.bak*
+/.backups/
+/.conclusion_*/
+/.phase*_2026*/
+/.print_polish*_2026*/
+/.translation*_2026*/
+/.final_demo_polish*_2026*/

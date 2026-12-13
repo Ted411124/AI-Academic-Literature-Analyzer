@@ -183,6 +183,37 @@ def test_outline_page_order_and_page_number_validation():
         OutlineSection(**base, start_page=1.5, end_page=2)
 
 
+def test_outline_subtopics_are_optional_for_existing_reports_and_must_stay_in_section_range():
+    base = dict(
+        section_id="s1",
+        title="Introduction",
+        start_page=1,
+        end_page=1,
+        evidence=[evidence("Introduction.")],
+    )
+    section = OutlineSection(**base)
+    assert section.subtopics == []
+
+    with pytest.raises(ValidationError, match="章節摘要及次級項目"):
+        OutlineSection(
+            **base,
+            subtopics=[GroundedStatement(
+                statement_id="outside-section",
+                summary_tw="第二頁的整理",
+                summary_original="A second-page summary.",
+                status=ContentStatus.SUPPORTED,
+                source=MetadataSource.PDF_RECOGNITION,
+                evidence=[evidence("Findings evidence.", page=2)],
+            )],
+        )
+
+    supported = OutlineSection(
+        **base,
+        subtopics=[statement("in-section", "Background evidence.")],
+    )
+    assert supported.subtopics[0].evidence[0].page_number == 1
+
+
 def test_extraction_pages_must_match_1_based_physical_page_sequence():
     data = make_document().model_dump()
     data["pages"][0]["physical_page"] = 2

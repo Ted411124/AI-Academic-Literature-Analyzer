@@ -15,9 +15,15 @@
         <h1 class="brand-title">{{ app_name_zh }}</h1>
         <p class="brand-subtitle">{{ app_name }} (v{{ version }})</p>
       </div>
-      <div id="health-status" class="health-status-pill" title="後端連線檢測狀態">
-        <span class="status-dot"></span>
-        <span id="health-status-text">連線中...</span>
+      <div class="header-status-group">
+        <div id="health-status" class="health-status-pill" title="後端連線檢測狀態">
+          <span class="status-dot"></span>
+          <span id="health-status-text">連線中...</span>
+        </div>
+        <div id="ollama-status" class="health-status-pill health-status-neutral" title="本機 Ollama AI 模型狀態">
+          <span class="status-dot"></span>
+          <span id="ollama-status-text">檢測本機 AI...</span>
+        </div>
       </div>
     </div>
   </header>
@@ -127,6 +133,7 @@
           載入示範論文（跨大西洋奴隸貿易）
         </button>
       </div>
+      <p id="demo-load-status" class="demo-load-status" aria-live="polite"></p>
 
       <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 10px;">
         * 隱私提示：本系統採用免費 AI 研發額度，僅供公開發表之學術文獻分析，請勿上傳包含個人隱私或機密之文件。
@@ -254,9 +261,36 @@
 
       <div style="text-align: center; margin-top: 8px;">
         <button type="button" id="btn-start-analyze" class="btn-primary" disabled>
-          送出分析請求
+          🚀 開始 AI 文獻分析
         </button>
         <div id="analysis-request-status" class="analysis-request-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- 分析進行中動態進度條 -->
+      <div id="analysis-loading-panel" class="analysis-progress-panel" style="display: none;">
+        <div class="analysis-progress-header">
+          <div class="analysis-progress-title-wrap">
+            <div class="spinner"></div>
+            <span id="analysis-progress-text" class="loading-text">正在準備本機 AI 分析管線…</span>
+          </div>
+          <span id="analysis-elapsed-time" class="elapsed-badge">已處理 00:00</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="analysis-progress-bar" class="progress-bar-fill" style="width: 8%;"></div>
+        </div>
+        <p class="analysis-progress-hint">
+          本機模型（qwen3.5:4b）正逐段讀取 PDF 原文並比對物理頁碼引句，視論文頁數通常需要 30 秒至 2 分鐘，請勿關閉視窗。
+        </p>
+      </div>
+
+      <!-- 分析錯誤提示框 -->
+      <div id="analysis-error-alert" class="alert-box alert-error" style="display: none;">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-content">
+          <strong id="analysis-error-title">分析失敗</strong>
+          <p id="analysis-error-message"></p>
+        </div>
+        <button type="button" class="alert-close" onclick="document.getElementById('analysis-error-alert').style.display='none'">&times;</button>
       </div>
     </section>
 
@@ -274,7 +308,7 @@
         <!-- 分頁切換 -->
         <div class="tabs-group">
           <button type="button" id="tab-report-btn" class="tab-btn active">📑 雙語學術分析報告</button>
-          <button type="button" id="tab-mindmap-btn" class="tab-btn">🧠 互動式心智圖 (Markmap)</button>
+          <button type="button" id="tab-mindmap-btn" class="tab-btn">🧠 互動式雙語心智圖</button>
         </div>
 
         <!-- 匯出按鈕群 -->

@@ -357,11 +357,29 @@ class OutlineSection(BaseModel):
     start_page: int = Field(..., strict=True, ge=1, description="起始 PDF 物理頁碼")
     end_page: int = Field(..., strict=True, ge=1, description="結束 PDF 物理頁碼")
     evidence: List[EvidenceRef] = Field(..., min_length=1, description="章節標題或頁碼範圍的原文依據")
+    summary: Optional[GroundedStatement] = Field(
+        None,
+        description="章節內容摘要及其原文依據；可選以相容既有保存報告",
+    )
+    subtopics: List[GroundedStatement] = Field(
+        default_factory=list,
+        description="章節內的次級內容項目；每項都須有原文引句及物理頁碼",
+    )
 
     @model_validator(mode="after")
     def start_not_after_end(self):
         if self.start_page > self.end_page:
             raise ValueError("章節起始頁碼不得大於結束頁碼")
+        for statement in [self.summary, *self.subtopics]:
+            if statement is None:
+                continue
+            if statement.status != ContentStatus.SUPPORTED:
+                raise ValueError("章節摘要及次級項目必須有 PDF 原文支持")
+            if any(
+                not self.start_page <= evidence.page_number <= self.end_page
+                for evidence in statement.evidence
+            ):
+                raise ValueError("章節摘要及次級項目的引據頁碼必須位於章節頁碼範圍內")
         return self
 
 
@@ -554,6 +572,11 @@ class AnalysisReport(BaseModel):
         report_ids.extend(item.statement.statement_id for item in self.research_limitations.items)
         report_ids.extend(item.statement.statement_id for item in self.key_points)
         report_ids.extend(section.section_id for section in self.outline)
+        report_ids.extend(
+            statement.statement_id
+            for section in self.outline
+            for statement in section.subtopics
+        )
         report_ids.append("metadata.title")
         if self.topic_relevance:
             report_ids.extend(
@@ -644,6 +667,8 @@ class AnalysisReport(BaseModel):
             self.conclusion,
             *(item.statement for item in self.key_points),
             *(item.statement for item in self.research_limitations.items),
+            *(section.summary for section in self.outline if section.summary is not None),
+            *(statement for section in self.outline for statement in section.subtopics),
         ]
         if self.topic_relevance is not None:
             statements.extend(

@@ -38,6 +38,39 @@ class AnalysisService:
         self._work_lock = Lock()
         self._active_state_lock = Lock()
         self._active_document_ids: set[str] = set()
+        self._progress_by_document: dict[str, dict[str, object]] = {}
+
+    def set_progress(
+        self,
+        document_id: str,
+        stage: str,
+        message: str,
+        current: Optional[int] = None,
+        total: Optional[int] = None,
+    ) -> None:
+        """Record the latest live progress for an active analysis document."""
+        with self._active_state_lock:
+            self._progress_by_document[document_id] = {
+                "active": True,
+                "stage": stage,
+                "message": message,
+                "current": current,
+                "total": total,
+            }
+
+    def get_progress(self, document_id: str) -> dict[str, object]:
+        """Return live progress for a document, or an inactive placeholder."""
+        with self._active_state_lock:
+            progress = self._progress_by_document.get(document_id)
+            if progress is not None:
+                return dict(progress)
+            return {
+                "active": document_id in self._active_document_ids,
+                "stage": "running" if document_id in self._active_document_ids else "idle",
+                "message": "分析處理中…" if document_id in self._active_document_ids else "",
+                "current": None,
+                "total": None,
+            }
 
     def is_document_active(self, document_id: str) -> bool:
         """Return whether this process currently has an analysis using the document."""
@@ -99,6 +132,7 @@ class AnalysisService:
                 if registered:
                     with self._active_state_lock:
                         self._active_document_ids.discard(request.document_id)
+                        self._progress_by_document.pop(request.document_id, None)
             finally:
                 self._work_lock.release()
 analysis_service = AnalysisService()

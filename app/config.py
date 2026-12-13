@@ -8,6 +8,7 @@ from pathlib import Path
 
 # 專案基底路徑
 BASE_DIR = Path(__file__).resolve().parent.parent
+DEMO_REPORT_PATH = BASE_DIR / "app" / "sample_data" / "demo_report.json"
 
 # 暫存目錄定義 (隨啟動自動確認存在)
 STORAGE_DIR = BASE_DIR / "storage"

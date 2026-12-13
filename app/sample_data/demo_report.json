@@ -1,0 +1,930 @@
+{
+  "document_id": "c39a4128a03d441fa2bf6a7e29392df2",
+  "total_pages": 18,
+  "metadata": {
+    "title": {
+      "value": "Africans Championed Free Trade: Violence, Sovereignty, and Competition in the Era of Atlantic Slave Trade",
+      "source": "pdf_recognition",
+      "evidence": {
+        "page_number": 1,
+        "original_quote": "Africans Championed Free Trade: Violence, Sovereignty, and Competition in the Era of Atlantic Slave Trade"
+      }
+    },
+    "authors": {
+      "value": [
+        "Ana Lucia Araujo"
+      ],
+      "source": "pdf_recognition",
+      "evidence": {
+        "page_number": 1,
+        "original_quote": "Ana Lucia Araujo"
+      }
+    },
+    "publication_year": {
+      "value": "2025",
+      "source": "pdf_recognition",
+      "evidence": {
+        "page_number": 1,
+        "original_quote": "© The Author(s), 2025. Published by Cambridge University Press. This is an Open Access article, distributed under the terms of the Creative"
+      }
+    },
+    "detected_language": {
+      "value": "en",
+      "source": "pdf_recognition",
+      "evidence": {
+        "page_number": 1,
+        "original_quote": "The Journal of African History (2025), 66, e3, 1–18"
+      }
+    }
+  },
+  "mode": "general",
+  "topic": null,
+  "outline": [
+    {
+      "section_id": "outline_section_1",
+      "title": "Abstract",
+      "title_tw": "摘要",
+      "start_page": 1,
+      "end_page": 3,
+      "evidence": [
+        {
+          "page_number": 1,
+          "original_quote": "Abstract"
+        }
+      ],
+      "summary": {
+        "statement_id": "outline_section_1_summary",
+        "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲代理人視為西方思想容器而非金融體系塑造者的意識形態。；作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。；本文旨在說明恩戈約的沃約人及其卡孔戈鄰居如何在十八世紀捍衛自由貿易議程。",
+        "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems. The author finds that West Central African rulers and brokers conceived free trade as keeping seaports open to all European nations while maintaining control over commerce in enslaved Africans. The article aims to demonstrate how the Woyo people of Ngoyo and their neighbors from Kakongo defended free trade agendas in the eighteenth century.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 2,
+            "original_quote": "I argue that any attempts\n           to understand free trade without engaging the central role of African rulers and merchants in shap-\n           ing its policies and dynamics risk reproducing ideologies that insist on placing African agents as\n            receptacles of Western ideas rather than the ones shaping financial systems and terms of trade."
+          },
+          {
+            "page_number": 2,
+            "original_quote": "First, for these West Central African authorities, free trade meant keep-\n           ing their seaports open to all European nations trading in the region. Second, for them, free trade\n            also consisted of maintaining control of all stages of commerce in enslaved Africans, and especially\n            of interactions with European slave merchants stationed on the coast."
+          },
+          {
+            "page_number": 3,
+            "original_quote": "By making these points, this article does not intend to revitalize the now-old debate on the obvious\n        “agency” of African elites in the Atlantic slave trade and consequently in the development of merchant\n         capitalism."
+          }
+        ]
+      },
+      "subtopics": [
+        {
+          "statement_id": "outline_section_1_subtopic_1",
+          "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲代理人視為西方思想容器而非金融體系塑造者的意識形態。",
+          "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 2,
+              "original_quote": "I argue that any attempts\n           to understand free trade without engaging the central role of African rulers and merchants in shap-\n           ing its policies and dynamics risk reproducing ideologies that insist on placing African agents as\n            receptacles of Western ideas rather than the ones shaping financial systems and terms of trade."
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_1_subtopic_2",
+          "summary_tw": "作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。",
+          "summary_original": "The author finds that West Central African rulers and brokers conceived free trade as keeping seaports open to all European nations while maintaining control over commerce in enslaved Africans.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 2,
+              "original_quote": "First, for these West Central African authorities, free trade meant keep-\n           ing their seaports open to all European nations trading in the region. Second, for them, free trade\n            also consisted of maintaining control of all stages of commerce in enslaved Africans, and especially\n            of interactions with European slave merchants stationed on the coast."
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_1_subtopic_3",
+          "summary_tw": "本文旨在說明恩戈約的沃約人及其卡孔戈鄰居如何在十八世紀捍衛自由貿易議程。",
+          "summary_original": "The article aims to demonstrate how the Woyo people of Ngoyo and their neighbors from Kakongo defended free trade agendas in the eighteenth century.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 3,
+              "original_quote": "By making these points, this article does not intend to revitalize the now-old debate on the obvious\n        “agency” of African elites in the Atlantic slave trade and consequently in the development of merchant\n         capitalism."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "outline_section_2",
+      "title": "Europeans in Atlantic Africa",
+      "title_tw": "歐洲人在大西洋非洲",
+      "start_page": 3,
+      "end_page": 5,
+      "evidence": [
+        {
+          "page_number": 3,
+          "original_quote": "Europeans in Atlantic Africa"
+        }
+      ],
+      "summary": {
+        "statement_id": "outline_section_2_summary",
+        "summary_tw": "早期葡萄牙人在大西洋非洲的出現，特徵是砲艦外交與建立貿易站及要塞，以控制與非洲統治者的商業活動。",
+        "summary_original": "The early Portuguese presence in Atlantic Africa was characterized by cannon diplomacy and the establishment of trading posts and forts to control commerce with African rulers.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 4,
+            "original_quote": "Therefore, this early Portuguese “cannon diplomacy” complicates applying the\n          concept of “agency” to African rulers and agents."
+          }
+        ]
+      },
+      "subtopics": []
+    },
+    {
+      "section_id": "outline_section_3",
+      "title": "Free Trade and Sovereignty on the Loango Coast",
+      "title_tw": "自由貿易與洛安哥海岸的主權",
+      "start_page": 5,
+      "end_page": 9,
+      "evidence": [
+        {
+          "page_number": 5,
+          "original_quote": "Free Trade and Sovereignty on the Loango Coast"
+        }
+      ],
+      "summary": {
+        "statement_id": "outline_section_3_summary",
+        "summary_tw": "作者指出，John K. Thornton 表示 Soyo 於十八世紀早期統治恩戈約與卡孔戈，並基於相隔超過一個世紀的兩份記載（一份為十八世紀中葉由 Proyart 撰寫，另一份為十九世紀末由 Bastian 撰寫）重申了 Soyo 後來在卡孔戈的影響力。法國因自由貿易在洛安哥海岸盛行，而確立為跨大西洋奴隸貿易中在卡賓達的主要歐洲強權。施工地點選在較高處，旨在防止阻礙、控制港口進出，並確保要塞免受歐洲強權及當地武裝的攻擊。",
+        "summary_original": "The author notes that John K. Thornton states Soyo dominated Ngoyo and Kakongo in the early eighteenth century but reaffirms Soyo's later influence in Kakongo based on accounts separated by over a century. The French established themselves as the main European power trading enslaved Africans in Cabinda because free trade prevailed on the Loango coast. The construction site was located in an elevated area to prevent obstruction, control access, and secure the fortress against attacks from European powers and local forces.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 7,
+            "original_quote": "“Soyo, had been successful in dominating Ngoyo and\n        Kakongo during the earlier part of the century.” Later on, apparently based on two accounts separated by more than one\n          century (one mid-eighteenth-century account authored by Proyart and a late nineteenth-century account authored by Bastian),\n         Thornton also reaffirms Soyo’s influence in Kakongo."
+          },
+          {
+            "page_number": 8,
+            "original_quote": "As put by Phyllis Martin, the French pre-\n          ponderance was largely because free trade prevailed on the Loango coast"
+          },
+          {
+            "page_number": 8,
+            "original_quote": "Situated in an elevated\n           area nearly 130 feet from the beach, the site allowed for better control of access to the port, by pre-\n           venting losses and smuggling from European interlopers."
+          }
+        ]
+      },
+      "subtopics": [
+        {
+          "statement_id": "outline_section_3_subtopic_1",
+          "summary_tw": "作者指出，John K. Thornton 表示 Soyo 在十八世紀早期統治了恩戈約和卡孔戈，並基於相隔超過一個世紀的兩份記載（一份為十八世紀中葉由 Proyart 撰寫，另一份為十九世紀末由 Bastian 撰寫）重申了 Soyo 後來在卡孔戈的影響力。",
+          "summary_original": "The author notes that John K. Thornton states Soyo dominated Ngoyo and Kakongo in the early eighteenth century but reaffirms Soyo's later influence in Kakongo based on accounts separated by over a century.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 7,
+              "original_quote": "“Soyo, had been successful in dominating Ngoyo and\n        Kakongo during the earlier part of the century.” Later on, apparently based on two accounts separated by more than one\n          century (one mid-eighteenth-century account authored by Proyart and a late nineteenth-century account authored by Bastian),\n         Thornton also reaffirms Soyo’s influence in Kakongo."
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_3_subtopic_2",
+          "summary_tw": "法國因自由貿易在洛安哥海岸盛行，而確立為跨大西洋奴隸貿易中在卡賓達的主要歐洲強權。",
+          "summary_original": "The French established themselves as the main European power trading enslaved Africans in Cabinda because free trade prevailed on the Loango coast.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 8,
+              "original_quote": "As put by Phyllis Martin, the French pre-\n          ponderance was largely because free trade prevailed on the Loango coast"
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_3_subtopic_3",
+          "summary_tw": "施工地點選在較高處，旨在防止阻礙、控制港口進出，並確保要塞免受歐洲強權及當地武裝的攻擊。",
+          "summary_original": "The construction site was located in an elevated area to prevent obstruction, control access, and secure the fortress against attacks from European powers and local forces.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 8,
+              "original_quote": "Situated in an elevated\n           area nearly 130 feet from the beach, the site allowed for better control of access to the port, by pre-\n           venting losses and smuggling from European interlopers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "outline_section_4",
+      "title": "The War on Free Trade in Cabinda",
+      "title_tw": "卡賓達的自由貿易戰爭",
+      "start_page": 9,
+      "end_page": 16,
+      "evidence": [
+        {
+          "page_number": 9,
+          "original_quote": "The War on Free Trade in Cabinda"
+        }
+      ],
+      "summary": {
+        "statement_id": "outline_section_4_summary",
+        "summary_tw": "本文描述了沃約權威與歐洲強權就貿易及要塞建設進行談判的歷史背景。；坎德奧主張沃約領袖僅因受砲艦外交的威嚇而同意要塞建設，而非出於自願同意。；自跨大西洋奴隸貿易興起以來，葡萄牙人將暴力作為與西非人互動的標準做法。",
+        "summary_original": "The text describes the historical context of negotiations between Woyo authorities and European powers regarding trade and fort construction. Candeau argues that Woyo leaders agreed to fort construction only due to intimidation from cannon diplomacy rather than voluntary consent. The Portuguese used violence and hostage-taking as a standard practice in interactions with West Africans since the rise of the Atlantic slave trade.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 10,
+            "original_quote": "Meanwhile, the Portuguese stated “that the court of France would have nothing\n           to say, since the leaders of this country, free people, made a transfer at their discretion.”"
+          },
+          {
+            "page_number": 10,
+            "original_quote": "According to him, Woyo leaders “had made this transfer […] because\n           they were intimidated to find themselves at sea in a warship, given the disposition in which I had\n          seen them yesterday to risking everything to maintain their freedom.”"
+          },
+          {
+            "page_number": 10,
+            "original_quote": "Here, however, the Portuguese took as hostage an agent occupying\n         one of the highest Ngoyo’s offices. Still, the use of violence was not surprising, as since the rise of\n           the Atlantic slave trade, the Portuguese used coercion in their interactions with West Africans and\n         West Central Africans."
+          }
+        ]
+      },
+      "subtopics": [
+        {
+          "statement_id": "outline_section_4_subtopic_1",
+          "summary_tw": "本文描述了沃約權威與歐洲強權就貿易及要塞建設進行談判的歷史背景。",
+          "summary_original": "The text describes the historical context of negotiations between Woyo authorities and European powers regarding trade and fort construction.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 10,
+              "original_quote": "Meanwhile, the Portuguese stated “that the court of France would have nothing\n           to say, since the leaders of this country, free people, made a transfer at their discretion.”"
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_4_subtopic_2",
+          "summary_tw": "坎德奧主張沃約領袖僅因受砲艦外交的威嚇而同意要塞建設，而非出於自願同意。",
+          "summary_original": "Candeau argues that Woyo leaders agreed to fort construction only due to intimidation from cannon diplomacy rather than voluntary consent.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 10,
+              "original_quote": "According to him, Woyo leaders “had made this transfer […] because\n           they were intimidated to find themselves at sea in a warship, given the disposition in which I had\n          seen them yesterday to risking everything to maintain their freedom.”"
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_4_subtopic_3",
+          "summary_tw": "自跨大西洋奴隸貿易興起以來，葡萄牙人將暴力作為與西非人互動的標準做法。",
+          "summary_original": "The Portuguese used violence and hostage-taking as a standard practice in interactions with West Africans since the rise of the Atlantic slave trade.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 10,
+              "original_quote": "Here, however, the Portuguese took as hostage an agent occupying\n         one of the highest Ngoyo’s offices. Still, the use of violence was not surprising, as since the rise of\n           the Atlantic slave trade, the Portuguese used coercion in their interactions with West Africans and\n         West Central Africans."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_id": "outline_section_5",
+      "title": "Free Trade as Resistance Against European Control",
+      "title_tw": "自由貿易作為對抗歐洲控制的抵抗",
+      "start_page": 16,
+      "end_page": 18,
+      "evidence": [
+        {
+          "page_number": 16,
+          "original_quote": "Free Trade as Resistance Against European Control"
+        }
+      ],
+      "summary": {
+        "statement_id": "outline_section_5_summary",
+        "summary_tw": "法國與葡萄牙在沃約 - 科奇 - 法國聯盟擊敗葡萄牙後兩年簽署了和平條約。；關於自由貿易的戰爭揭示了上幾內亞與馬萊姆博在跨大西洋奴隸貿易最繁榮世紀的重要性。；對恩戈約和卡孔戈統治者、經紀人和普通商人角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
+        "summary_original": "Two years after the Woyo-Kotchi-French coalition's victory against the Portuguese, France and Portugal signed a treaty of peace. The war over free trade reveals the importance of Cabinda and Malembo during the busiest century of the Atlantic slave trade. The examination of Woyo and Kotchi rulers' roles allows understanding how West Central Africans shaped merchant capitalism in the eighteenth century.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 16,
+            "original_quote": "Two years after the Woyo-Kotchi-French coalition’s victory against the Portuguese, France and\n           Portugal signed a treaty of peace."
+          },
+          {
+            "page_number": 16,
+            "original_quote": "This war over free trade reveals the impor-\n           tance of Cabinda and Malembo during the busiest century of the Atlantic slave trade."
+          },
+          {
+            "page_number": 17,
+            "original_quote": "The examination of the roles and actions of Woyo and Kotchi rulers, brokers, and common-\n         ers during the episodes that led to the destruction of the British and Portuguese forts in Cabinda\n        allows us to better understand how West Central Africans shaped merchant capitalism in the\n        eighteenth century, the most intense period of the Atlantic slave trade."
+          }
+        ]
+      },
+      "subtopics": [
+        {
+          "statement_id": "outline_section_5_subtopic_1",
+          "summary_tw": "法國與葡萄牙在沃約 - 科奇 - 法國聯盟擊敗葡萄牙後兩年簽署了和平條約。",
+          "summary_original": "Two years after the Woyo-Kotchi-French coalition's victory against the Portuguese, France and Portugal signed a treaty of peace.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 16,
+              "original_quote": "Two years after the Woyo-Kotchi-French coalition’s victory against the Portuguese, France and\n           Portugal signed a treaty of peace."
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_5_subtopic_2",
+          "summary_tw": "關於自由貿易的戰爭揭示了上幾內亞與馬萊姆博在跨大西洋奴隸貿易最繁榮世紀的重要性。",
+          "summary_original": "The war over free trade reveals the importance of Cabinda and Malembo during the busiest century of the Atlantic slave trade.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 16,
+              "original_quote": "This war over free trade reveals the impor-\n           tance of Cabinda and Malembo during the busiest century of the Atlantic slave trade."
+            }
+          ]
+        },
+        {
+          "statement_id": "outline_section_5_subtopic_3",
+          "summary_tw": "對恩戈約和卡孔戈統治者、經紀人和普通商人角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
+          "summary_original": "The examination of Woyo and Kotchi rulers' roles allows understanding how West Central Africans shaped merchant capitalism in the eighteenth century.",
+          "status": "supported",
+          "source": "pdf_recognition",
+          "evidence": [
+            {
+              "page_number": 17,
+              "original_quote": "The examination of the roles and actions of Woyo and Kotchi rulers, brokers, and common-\n         ers during the episodes that led to the destruction of the British and Portuguese forts in Cabinda\n        allows us to better understand how West Central Africans shaped merchant capitalism in the\n        eighteenth century, the most intense period of the Atlantic slave trade."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "research_background": {
+    "statement_id": "research_background",
+    "summary_tw": "本文提供歷史背景，說明在跨大西洋奴隸貿易時期，西非統治者透過開放港口給所有歐洲國家來推廣自由貿易。",
+    "summary_original": "The text provides historical context regarding West African rulers promoting free trade by keeping ports open to all European nations during the era of the Atlantic slave trade.",
+    "status": "supported",
+    "source": "pdf_recognition",
+    "evidence": [
+      {
+        "page_number": 3,
+        "original_quote": "Thereby, despite these exceptions, rulers in West Africa and the Loango coast promoted and embraced free trade by keeping their ports open to all European nations that wanted to trade in the areas they controlled and, therefore, avoiding European efforts to establish a monopoly on the trade of enslaved Africans."
+      },
+      {
+        "page_number": 4,
+        "original_quote": "Expanding southward along the Atlantic coast, the Portuguese settled in Upper Guinea, relying on agreements with local rulers and communities shaped by the organization of these coastal societies."
+      }
+    ]
+  },
+  "research_objectives": {
+    "statement_id": "research_objectives",
+    "summary_tw": "本文檢視十八世紀跨大西洋奴隸貿易時期，位於上幾內亞的恩戈約、卡孔戈與洛安哥王國統治者與經紀人如何倡導自由貿易與自由市場理念。",
+    "summary_original": "The article examines how rulers and brokers on the Loango coast championed free trade and free market ideas during the era of the Atlantic slave trade.",
+    "status": "supported",
+    "source": "pdf_recognition",
+    "evidence": [
+      {
+        "page_number": 1,
+        "original_quote": "Using a rich and overlooked set of records in English, Portuguese, and French, the article explains that rulers and brokers on the Loango coast championed ideas and practices of free trade and free markets from the rise of the Atlantic slave trade through at least until the end of the eighteenth century."
+      },
+      {
+        "page_number": 2,
+        "original_quote": "Second, I illuminate the role of Africans in developing a global capitalist economy during the eighteenth century."
+      }
+    ]
+  },
+  "methodology": {
+    "statement_id": "methodology",
+    "summary_tw": "作者倚賴十八世紀英國、法國與葡萄牙的書信、期刊、官方報告、歐洲旅行記述及地圖，以分析恩戈約奴隸貿易港口的特殊地位。",
+    "summary_original": "The author relies on eighteenth-century British, French, and Portuguese correspondence, journals, official reports, European travel accounts, and maps to analyze the position of Ngoyo's slave-trading port.",
+    "status": "supported",
+    "source": "pdf_recognition",
+    "evidence": [
+      {
+        "page_number": 3,
+        "original_quote": "To make this point, I rely on eighteenth-century British, French, and Portuguese\n        correspondence, journals, and other official reports as well as European travel accounts and maps\n         that shed light on the peculiar position of Ngoyo’s slave-trading port of Cabinda."
+      }
+    ]
+  },
+  "research_findings": {
+    "statement_id": "research_findings",
+    "summary_tw": "作者發現，歐洲奴隸貿易商反對國家公司的壟斷並試圖在跨大西洋非洲壟斷奴隸貿易，以抵制自由市場。",
+    "summary_original": "The author finds that European slave traders opposed both state company monopolies and free markets by seeking to monopolize the slave trade in Atlantic Africa.",
+    "status": "supported",
+    "source": "pdf_recognition",
+    "evidence": [
+      {
+        "page_number": 2,
+        "original_quote": "European slave traders not only opposed the monopoly imposed by state companies but also resisted the free market on African shores by fiercely seeking to monopolize the slave trade in Atlantic Africa."
+      },
+      {
+        "page_number": 2,
+        "original_quote": "First, for these West Central African authorities, free trade meant keep-\n           ing their seaports open to all European nations trading in the region. Second, for them, free trade\n            also consisted of maintaining control of all stages of commerce in enslaved Africans, and especially\n            of interactions with European slave merchants stationed on the coast."
+      }
+    ]
+  },
+  "core_arguments": {
+    "statement_id": "core_arguments",
+    "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲代理人視為西方思想容器而非金融體系塑造者的意識形態。",
+    "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems.",
+    "status": "supported",
+    "source": "pdf_recognition",
+    "evidence": [
+      {
+        "page_number": 2,
+        "original_quote": "I argue that any attempts\n           to understand free trade without engaging the central role of African rulers and merchants in shap-\n           ing its policies and dynamics risk reproducing ideologies that insist on placing African agents as\n            receptacles of Western ideas rather than the ones shaping financial systems and terms of trade."
+      },
+      {
+        "page_number": 3,
+        "original_quote": "I argue that through their actions the Woyo people of Ngoyo, supported by their Kotchi neighbors\n       from Kakongo, defended free market and free trade agendas in their own terms during the eigh-\n        teenth century."
+      }
+    ]
+  },
+  "key_points": [
+    {
+      "finding_id": "key_point_1",
+      "topic": "The author finds that European slave traders opposed both state company monopolies and free markets by seeking to monopolize the slave trade in Atlantic Africa.",
+      "topic_tw": "作者發現，歐洲奴隸貿易商反對國家公司的壟斷並試圖在跨大西洋非洲壟斷奴隸貿易，以抵制自由市場。",
+      "statement": {
+        "statement_id": "key_point_statement_1",
+        "summary_tw": "作者發現，歐洲奴隸貿易商反對國家公司的壟斷並試圖在跨大西洋非洲壟斷奴隸貿易，以抵制自由市場。",
+        "summary_original": "The author finds that European slave traders opposed both state company monopolies and free markets by seeking to monopolize the slave trade in Atlantic Africa.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 2,
+            "original_quote": "European slave traders not only opposed the monopoly imposed by state companies but also resisted the free market on African shores by fiercely seeking to monopolize the slave trade in Atlantic Africa."
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_2",
+      "topic": "The author finds that West Central African rulers and brokers conceived free trade as keeping seaports open to all European nations while maintaining control over commerce in enslaved Africans.",
+      "topic_tw": "作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。",
+      "statement": {
+        "statement_id": "key_point_statement_2",
+        "summary_tw": "作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。",
+        "summary_original": "The author finds that West Central African rulers and brokers conceived free trade as keeping seaports open to all European nations while maintaining control over commerce in enslaved Africans.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 2,
+            "original_quote": "First, for these West Central African authorities, free trade meant keep-\n           ing their seaports open to all European nations trading in the region. Second, for them, free trade\n            also consisted of maintaining control of all stages of commerce in enslaved Africans, and especially\n            of interactions with European slave merchants stationed on the coast."
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_3",
+      "topic": "French primary sources used in the article do not corroborate Thornton's statement about Soyo's dominance.",
+      "topic_tw": "本文所使用的法國一級來源並未證實湯森關於蘇沃統治的說法。",
+      "statement": {
+        "statement_id": "key_point_statement_3",
+        "summary_tw": "本文所使用的法國一級來源並未證實 Thornton 關於 Soyo 統治的說法。",
+        "summary_original": "French primary sources used in the article do not corroborate Thornton's statement about Soyo's dominance.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 7,
+            "original_quote": "Yet, French primary sources used here and others that are beyond the scope of this article do not corroborate this statement."
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_4",
+      "topic": "The Portuguese used violence and hostage-taking as a standard practice in interactions with West Africans since the rise of the Atlantic slave trade.",
+      "topic_tw": "自跨大西洋奴隸貿易興起以來，葡萄牙人將暴力作為與西非人互動的標準做法。",
+      "statement": {
+        "statement_id": "key_point_statement_4",
+        "summary_tw": "自跨大西洋奴隸貿易興起以來，葡萄牙人將暴力作為與西非人互動的標準做法。",
+        "summary_original": "The Portuguese used violence and hostage-taking as a standard practice in interactions with West Africans since the rise of the Atlantic slave trade.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 10,
+            "original_quote": "Here, however, the Portuguese took as hostage an agent occupying\n         one of the highest Ngoyo’s offices. Still, the use of violence was not surprising, as since the rise of\n           the Atlantic slave trade, the Portuguese used coercion in their interactions with West Africans and\n         West Central Africans."
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_5",
+      "topic": "The French captains deposed a complaint against the Portuguese vessels for kidnapping the mambuku and demanded satisfaction.",
+      "topic_tw": "法國船長向葡萄牙船隻提出控訴，指控其綁架了曼布庫，並要求賠償。",
+      "statement": {
+        "statement_id": "key_point_statement_5",
+        "summary_tw": "法國船長向葡萄牙船隻提出控訴，指控其綁架了曼布庫，並要求賠償。",
+        "summary_original": "The French captains deposed a complaint against the Portuguese vessels for kidnapping the mambuku and demanded satisfaction.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 11,
+            "original_quote": "They denounced the Portuguese for kidnapping the mambuku and his retinue “at gunpoint when he was on board the ship Lusbec [sic] with the captain of the said ship having the French flag at its stern.”"
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_6",
+      "topic": "French officers observed that the Portuguese fort was not intended to protect against local Woyo people due to their lack of maritime power.",
+      "topic_tw": "法國軍官觀察到，葡萄牙要塞並非旨在防禦當地沃約人，因為後者缺乏海軍力量。",
+      "statement": {
+        "statement_id": "key_point_statement_6",
+        "summary_tw": "法國軍官觀察到，葡萄牙要塞並非旨在防禦當地沃約人，因為後者缺乏海軍力量。",
+        "summary_original": "French officers observed that the Portuguese fort was not intended to protect against local Woyo people due to their lack of maritime power.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 12,
+            "original_quote": "“the fortified sides facing both the sea and the harbor cannot in any way be intended at the\n            locals since they have no force or maritime trade.”"
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_7",
+      "topic": "Despite attempts by English, Portuguese, and French powers to construct forts and monopolize the trade, the Kingdom of Ngoyo and its neighbors maintained control over their territories and prevented Europeans from establishing permanent fortresses.",
+      "topic_tw": "儘管英國、葡萄牙和法國試圖建造要塞並壟斷貿易，恩戈約王國及其鄰國仍維持對其領土的控制，從未允許歐洲人在該地區最繁忙的跨大西洋奴隸貿易時期在其海岸建立永久堡壘。",
+      "statement": {
+        "statement_id": "key_point_statement_7",
+        "summary_tw": "儘管英國、葡萄牙和法國試圖建造要塞並壟斷貿易，恩戈約王國及其鄰國仍維持對其領土的控制，從未允許歐洲人在該地區最繁忙的跨大西洋奴隸貿易時期在其海岸建立永久堡壘。",
+        "summary_original": "Despite attempts by English, Portuguese, and French powers to construct forts and monopolize the trade, the Kingdom of Ngoyo and its neighbors maintained control over their territories and prevented Europeans from establishing permanent fortresses.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 17,
+            "original_quote": "Consequently, despite English, Portuguese, and French attempts to construct forts and monopolize the trade in enslaved Africans in Cabinda, the Kingdom of Ngoyo, as well as their neighbors in Kakongo and Loango, maintained control over their territories and never permitted Europeans to establish permanent fortresses on their shores during the busiest period of the Atlantic slave trade in the region."
+          }
+        ]
+      }
+    },
+    {
+      "finding_id": "key_point_8",
+      "topic": "Marigny's operation succeeded due to assistance from hundreds of Woyo and Kotchi men, supported by vessels and ammunition, which outnumbered Portuguese subjects, though disease also contributed to the Portuguese defeat.",
+      "topic_tw": "馬里尼的行動之所以成功，是因為數百名恩戈約和卡孔戈男子的協助，他們擁有船隻和彈藥，人數超過一千名葡萄牙臣民，但疾病也促成了葡萄牙的敗北。",
+      "statement": {
+        "statement_id": "key_point_statement_8",
+        "summary_tw": "馬里尼的行動之所以成功，是因為數百名恩戈約和卡孔戈男子的協助，他們擁有船隻和彈藥，人數超過一千名葡萄牙臣民，但疾病也促成了葡萄牙的敗北。",
+        "summary_original": "Marigny's operation succeeded due to assistance from hundreds of Woyo and Kotchi men, supported by vessels and ammunition, which outnumbered Portuguese subjects, though disease also contributed to the Portuguese defeat.",
+        "status": "supported",
+        "source": "pdf_recognition",
+        "evidence": [
+          {
+            "page_number": 17,
+            "original_quote": "Ultimately, Marigny’s operation only succeeded because of the assistance provided by hundreds of Woyo and Kotchi men. Supported by vessels and ammunition, the Woyo-Kotchi-French coalition outnumbered the 1,000 Portuguese subjects. Yet, disease also contributed to the Portuguese defeat."
+          }
+        ]
+      }
+    }
+  ],
+  "research_limitations": {
+    "status": "not_mentioned",
+    "items": [],
+    "summary_tw": "【原文未提及】"
+  },
+  "conclusion": {
+    "statement_id": "conclusion",
+    "summary_tw": "對恩戈約和卡孔戈統治者、經紀人和普通商人角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
+    "summary_original": "The examination of Woyo and Kotchi rulers' roles allows understanding how West Central Africans shaped merchant capitalism in the eighteenth century.",
+    "status": "supported",
+    "source": "pdf_recognition",
+    "evidence": [
+      {
+        "page_number": 17,
+        "original_quote": "The examination of the roles and actions of Woyo and Kotchi rulers, brokers, and common-\n         ers during the episodes that led to the destruction of the British and Portuguese forts in Cabinda\n        allows us to better understand how West Central Africans shaped merchant capitalism in the\n        eighteenth century, the most intense period of the Atlantic slave trade."
+      },
+      {
+        "page_number": 16,
+        "original_quote": "This war over free trade reveals the impor-\n           tance of Cabinda and Malembo during the busiest century of the Atlantic slave trade."
+      }
+    ]
+  },
+  "topic_relevance": null,
+  "mind_map": {
+    "root": {
+      "category": "paper_title",
+      "label_tw": "非洲人倡導自由貿易：跨大西洋奴隸貿易時期的暴力、主權與競爭",
+      "label_original": "Africans Championed Free Trade: Violence, Sovereignty, and Competition in the Era of Atlantic Slave Trade",
+      "source_item_ids": [
+        "metadata.title"
+      ],
+      "evidence": [],
+      "children": [
+        {
+          "category": "research_background",
+          "label_tw": "研究背景",
+          "label_original": "Research background",
+          "source_item_ids": [
+            "research_background"
+          ],
+          "evidence": [
+            {
+              "page_number": 3,
+              "original_quote": "Thereby, despite these exceptions, rulers in West Africa and the Loango coast promoted and embraced free trade by keeping their ports open to all European nations that wanted to trade in the areas they controlled and, therefore, avoiding European efforts to establish a monopoly on the trade of enslaved Africans."
+            },
+            {
+              "page_number": 4,
+              "original_quote": "Expanding southward along the Atlantic coast, the Portuguese settled in Upper Guinea, relying on agreements with local rulers and communities shaped by the organization of these coastal societies."
+            }
+          ],
+          "children": [
+            {
+              "category": "research_background",
+              "label_tw": "非洲統治者的政策",
+              "label_original": "African rulers' policies",
+              "source_item_ids": [
+                "research_background"
+              ],
+              "evidence": [
+                {
+                  "page_number": 3,
+                  "original_quote": "Thereby, despite these exceptions, rulers in West Africa and the Loango coast promoted and embraced free trade by keeping their ports open to all European nations that wanted to trade in the areas they controlled and, therefore, avoiding European efforts to establish a monopoly on the trade of enslaved Africans."
+                }
+              ],
+              "children": []
+            },
+            {
+              "category": "research_background",
+              "label_tw": "葡萄牙人的擴張",
+              "label_original": "Portuguese expansion",
+              "source_item_ids": [
+                "research_background"
+              ],
+              "evidence": [
+                {
+                  "page_number": 4,
+                  "original_quote": "Expanding southward along the Atlantic coast, the Portuguese settled in Upper Guinea, relying on agreements with local rulers and communities shaped by the organization of these coastal societies."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "category": "research_objectives",
+          "label_tw": "研究目的",
+          "label_original": "Research objectives",
+          "source_item_ids": [
+            "research_objectives"
+          ],
+          "evidence": [
+            {
+              "page_number": 1,
+              "original_quote": "Using a rich and overlooked set of records in English, Portuguese, and French, the article explains that rulers and brokers on the Loango coast championed ideas and practices of free trade and free markets from the rise of the Atlantic slave trade through at least until the end of the eighteenth century."
+            },
+            {
+              "page_number": 2,
+              "original_quote": "Second, I illuminate the role of Africans in developing a global capitalist economy during the eighteenth century."
+            }
+          ],
+          "children": [
+            {
+              "category": "research_objectives",
+              "label_tw": "非洲人的角色",
+              "label_original": "Role of Africans",
+              "source_item_ids": [
+                "research_objectives"
+              ],
+              "evidence": [
+                {
+                  "page_number": 1,
+                  "original_quote": "Using a rich and overlooked set of records in English, Portuguese, and French, the article explains that rulers and brokers on the Loango coast championed ideas and practices of free trade and free markets from the rise of the Atlantic slave trade through at least until the end of the eighteenth century."
+                }
+              ],
+              "children": []
+            },
+            {
+              "category": "research_objectives",
+              "label_tw": "全球資本主義經濟",
+              "label_original": "Global capitalist economy",
+              "source_item_ids": [
+                "research_objectives"
+              ],
+              "evidence": [
+                {
+                  "page_number": 2,
+                  "original_quote": "Second, I illuminate the role of Africans in developing a global capitalist economy during the eighteenth century."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "category": "methodology",
+          "label_tw": "研究方法",
+          "label_original": "Methodology",
+          "source_item_ids": [
+            "methodology"
+          ],
+          "evidence": [
+            {
+              "page_number": 3,
+              "original_quote": "To make this point, I rely on eighteenth-century British, French, and Portuguese\n        correspondence, journals, and other official reports as well as European travel accounts and maps\n         that shed light on the peculiar position of Ngoyo’s slave-trading port of Cabinda."
+            }
+          ],
+          "children": [
+            {
+              "category": "methodology",
+              "label_tw": "一級來源",
+              "label_original": "Primary sources",
+              "source_item_ids": [
+                "methodology"
+              ],
+              "evidence": [
+                {
+                  "page_number": 3,
+                  "original_quote": "To make this point, I rely on eighteenth-century British, French, and Portuguese\n        correspondence, journals, and other official reports as well as European travel accounts and maps\n         that shed light on the peculiar position of Ngoyo’s slave-trading port of Cabinda."
+                }
+              ],
+              "children": []
+            },
+            {
+              "category": "methodology",
+              "label_tw": "分析對象",
+              "label_original": "Subject of analysis",
+              "source_item_ids": [
+                "methodology"
+              ],
+              "evidence": [
+                {
+                  "page_number": 3,
+                  "original_quote": "To make this point, I rely on eighteenth-century British, French, and Portuguese\n        correspondence, journals, and other official reports as well as European travel accounts and maps\n         that shed light on the peculiar position of Ngoyo’s slave-trading port of Cabinda."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "category": "research_findings",
+          "label_tw": "研究發現",
+          "label_original": "Research findings",
+          "source_item_ids": [
+            "research_findings"
+          ],
+          "evidence": [
+            {
+              "page_number": 2,
+              "original_quote": "European slave traders not only opposed the monopoly imposed by state companies but also resisted the free market on African shores by fiercely seeking to monopolize the slave trade in Atlantic Africa."
+            },
+            {
+              "page_number": 2,
+              "original_quote": "First, for these West Central African authorities, free trade meant keep-\n           ing their seaports open to all European nations trading in the region. Second, for them, free trade\n            also consisted of maintaining control of all stages of commerce in enslaved Africans, and especially\n            of interactions with European slave merchants stationed on the coast."
+            }
+          ],
+          "children": [
+            {
+              "category": "research_findings",
+              "label_tw": "歐洲貿易商的態度",
+              "label_original": "Attitude of European traders",
+              "source_item_ids": [
+                "research_findings"
+              ],
+              "evidence": [
+                {
+                  "page_number": 2,
+                  "original_quote": "European slave traders not only opposed the monopoly imposed by state companies but also resisted the free market on African shores by fiercely seeking to monopolize the slave trade in Atlantic Africa."
+                }
+              ],
+              "children": []
+            },
+            {
+              "category": "research_findings",
+              "label_tw": "對自由貿易的定義",
+              "label_original": "Definition of free trade",
+              "source_item_ids": [
+                "research_findings"
+              ],
+              "evidence": [
+                {
+                  "page_number": 2,
+                  "original_quote": "First, for these West Central African authorities, free trade meant keep-\n           ing their seaports open to all European nations trading in the region. Second, for them, free trade\n            also consisted of maintaining control of all stages of commerce in enslaved Africans, and especially\n            of interactions with European slave merchants stationed on the coast."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "category": "core_arguments",
+          "label_tw": "核心論點",
+          "label_original": "Core arguments",
+          "source_item_ids": [
+            "core_arguments"
+          ],
+          "evidence": [
+            {
+              "page_number": 2,
+              "original_quote": "I argue that any attempts\n           to understand free trade without engaging the central role of African rulers and merchants in shap-\n           ing its policies and dynamics risk reproducing ideologies that insist on placing African agents as\n            receptacles of Western ideas rather than the ones shaping financial systems and terms of trade."
+            },
+            {
+              "page_number": 3,
+              "original_quote": "I argue that through their actions the Woyo people of Ngoyo, supported by their Kotchi neighbors\n       from Kakongo, defended free market and free trade agendas in their own terms during the eigh-\n        teenth century."
+            }
+          ],
+          "children": [
+            {
+              "category": "core_arguments",
+              "label_tw": "非洲代理人的角色",
+              "label_original": "Role of African agents",
+              "source_item_ids": [
+                "core_arguments"
+              ],
+              "evidence": [
+                {
+                  "page_number": 2,
+                  "original_quote": "I argue that any attempts\n           to understand free trade without engaging the central role of African rulers and merchants in shap-\n           ing its policies and dynamics risk reproducing ideologies that insist on placing African agents as\n            receptacles of Western ideas rather than the ones shaping financial systems and terms of trade."
+                }
+              ],
+              "children": []
+            },
+            {
+              "category": "core_arguments",
+              "label_tw": "沃約與卡孔戈的行動",
+              "label_original": "Actions of Woyo and Kakongo",
+              "source_item_ids": [
+                "core_arguments"
+              ],
+              "evidence": [
+                {
+                  "page_number": 3,
+                  "original_quote": "I argue that through their actions the Woyo people of Ngoyo, supported by their Kotchi neighbors\n       from Kakongo, defended free market and free trade agendas in their own terms during the eigh-\n        teenth century."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "category": "conclusion",
+          "label_tw": "研究結論",
+          "label_original": "Conclusion",
+          "source_item_ids": [
+            "conclusion"
+          ],
+          "evidence": [
+            {
+              "page_number": 17,
+              "original_quote": "The examination of the roles and actions of Woyo and Kotchi rulers, brokers, and common-\n         ers during the episodes that led to the destruction of the British and Portuguese forts in Cabinda\n        allows us to better understand how West Central Africans shaped merchant capitalism in the\n        eighteenth century, the most intense period of the Atlantic slave trade."
+            },
+            {
+              "page_number": 16,
+              "original_quote": "This war over free trade reveals the impor-\n           tance of Cabinda and Malembo during the busiest century of the Atlantic slave trade."
+            }
+          ],
+          "children": [
+            {
+              "category": "conclusion",
+              "label_tw": "商人資本主義的形成",
+              "label_original": "Formation of merchant capitalism",
+              "source_item_ids": [
+                "conclusion"
+              ],
+              "evidence": [
+                {
+                  "page_number": 17,
+                  "original_quote": "The examination of the roles and actions of Woyo and Kotchi rulers, brokers, and common-\n         ers during the episodes that led to the destruction of the British and Portuguese forts in Cabinda\n        allows us to better understand how West Central Africans shaped merchant capitalism in the\n        eighteenth century, the most intense period of the Atlantic slave trade."
+                }
+              ],
+              "children": []
+            },
+            {
+              "category": "conclusion",
+              "label_tw": "自由貿易戰爭的意義",
+              "label_original": "Significance of free trade war",
+              "source_item_ids": [
+                "conclusion"
+              ],
+              "evidence": [
+                {
+                  "page_number": 16,
+                  "original_quote": "This war over free trade reveals the impor-\n           tance of Cabinda and Malembo during the busiest century of the Atlantic slave trade."
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
