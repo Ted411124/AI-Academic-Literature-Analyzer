@@ -54,7 +54,7 @@
       ],
       "summary": {
         "statement_id": "outline_section_1_summary",
-        "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲代理人視為西方思想容器而非金融體系塑造者的意識形態。；作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。；本文旨在說明恩戈約的沃約人及其卡孔戈鄰居如何在十八世紀捍衛自由貿易議程。",
+        "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲商業中介者視為西方思想容器而非金融體系塑造者的意識形態。；作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。；本文旨在說明恩戈約的沃約人及其卡孔戈鄰居如何在十八世紀捍衛自由貿易議程。",
         "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems. The author finds that West Central African rulers and brokers conceived free trade as keeping seaports open to all European nations while maintaining control over commerce in enslaved Africans. The article aims to demonstrate how the Woyo people of Ngoyo and their neighbors from Kakongo defended free trade agendas in the eighteenth century.",
         "status": "supported",
         "source": "pdf_recognition",
@@ -76,7 +76,7 @@
       "subtopics": [
         {
           "statement_id": "outline_section_1_subtopic_1",
-          "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲代理人視為西方思想容器而非金融體系塑造者的意識形態。",
+          "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲商業中介者視為西方思想容器而非金融體系塑造者的意識形態。",
           "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems.",
           "status": "supported",
           "source": "pdf_recognition",
@@ -434,7 +434,7 @@
   },
   "core_arguments": {
     "statement_id": "core_arguments",
-    "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲代理人視為西方思想容器而非金融體系塑造者的意識形態。",
+    "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲商業中介者視為西方思想容器而非金融體系塑造者的意識形態。",
     "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems.",
     "status": "supported",
     "source": "pdf_recognition",
@@ -844,8 +844,8 @@
           "children": [
             {
               "category": "core_arguments",
-              "label_tw": "非洲代理人的角色",
-              "label_original": "Role of African agents",
+              "label_tw": "非洲商業中介者的角色",
+              "label_original": "Role of African commercial intermediaries",
               "source_item_ids": [
                 "core_arguments"
               ],
@@ -859,8 +859,8 @@
             },
             {
               "category": "core_arguments",
-              "label_tw": "沃約與卡孔戈的行動",
-              "label_original": "Actions of Woyo and Kakongo",
+              "label_tw": "沃約人與科奇人的行動",
+              "label_original": "Actions of the Woyo and Kotchi",
               "source_item_ids": [
                 "core_arguments"
               ],
