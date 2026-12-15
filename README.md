@@ -433,13 +433,13 @@ AI 產生的摘要、翻譯、研究發現及主題相關性判斷仍可能存�
 ## 本機快速啟動指南（上台展示用）
 
 ### 1. 啟動本機 Ollama 模型服務（終端機視窗 1）
-`ash
+`bash
 ollama serve
 `
 *(註：若顯示 ind: Only one usage of each socket address，代表 Ollama 已在背景自動啟動，可略過此步。)*
 
 ### 2. 啟動網頁應用程式伺服器（終端機視窗 2）
-`ash
+`bash
 uvicorn app.main:app --reload
 `
 
