@@ -1603,7 +1603,7 @@ function initPDFExport() {
   const button = document.getElementById("btn-export-pdf");
   if (!button) return;
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     if (!getDisplayedReport()) {
       alert("請先完成論文分析或載入示範報告，再下載 PDF 報告。");
       return;
@@ -1624,13 +1624,67 @@ function initPDFExport() {
     if (mindmapView) mindmapView.style.display = "none";
     report.style.display = "block";
 
+    let printImage = null;
+    let printImageUrl = null;
+    let sourceSvg = null;
     const cleanup = () => {
       document.body.classList.remove("printing-report");
+      if (sourceSvg) sourceSvg.classList.remove("mindmap-print-source-hidden");
+      if (printImage) printImage.remove();
+      if (printImageUrl) URL.revokeObjectURL(printImageUrl);
+      printImage = null;
+      printImageUrl = null;
+      sourceSvg = null;
     };
 
-    document.body.classList.add("printing-report");
-    window.addEventListener("afterprint", cleanup, { once: true });
-    window.print();
+    try {
+      sourceSvg = report.querySelector(".mindmap-print-container svg");
+      if (sourceSvg) {
+        const sourceViewport = sourceSvg.querySelector(".mindmap-viewport");
+        const printSvg = sourceSvg.cloneNode(true);
+        const printViewport = printSvg.querySelector(".mindmap-viewport");
+        if (printViewport) printViewport.removeAttribute("transform");
+
+        // Use the browser's actual SVG paint bounds so the print image's viewBox
+        // cannot crop labels that extend beyond the estimated layout dimensions.
+        if (sourceViewport && typeof sourceViewport.getBBox === "function") {
+          const bounds = sourceViewport.getBBox();
+          if ([bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite) &&
+              bounds.width > 0 && bounds.height > 0) {
+            const padding = 16;
+            const viewX = bounds.x - padding;
+            const viewY = bounds.y - padding;
+            const viewWidth = Math.ceil(bounds.width + padding * 2);
+            const viewHeight = Math.ceil(bounds.height + padding * 2);
+            printSvg.setAttribute("viewBox", `${viewX} ${viewY} ${viewWidth} ${viewHeight}`);
+            printSvg.setAttribute("width", String(viewWidth));
+            printSvg.setAttribute("height", String(viewHeight));
+            printSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+          }
+        }
+
+        const svgBlob = new Blob(
+          [new XMLSerializer().serializeToString(printSvg)],
+          { type: "image/svg+xml;charset=utf-8" }
+        );
+        printImageUrl = URL.createObjectURL(svgBlob);
+        printImage = document.createElement("img");
+        printImage.className = "mindmap-print-image";
+        printImage.alt = "雙語文獻心智圖總覽";
+        printImage.src = printImageUrl;
+        await printImage.decode();
+        sourceSvg.classList.add("mindmap-print-source-hidden");
+        sourceSvg.after(printImage);
+      }
+
+      document.body.classList.add("printing-report");
+      window.addEventListener("afterprint", cleanup, { once: true });
+      window.print();
+    } catch (error) {
+      cleanup();
+      console.error("Mind map print preparation failed:", error);
+      alert("無法準備完整心智圖列印內容，請重新嘗試匯出 PDF。");
+    }
   });
 }
 

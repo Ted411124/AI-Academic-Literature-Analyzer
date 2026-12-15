@@ -1106,6 +1106,10 @@ body {
   display: block;
 }
 
+.mindmap-print-image {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .bilingual-grid {
     grid-template-columns: 1fr;
@@ -1215,22 +1219,33 @@ body {
   }
 
   body.printing-report #view-report .mindmap-print-container {
-    width: auto;
+    width: 100%;
+    height: auto;
     max-width: 100%;
     overflow: visible;
     max-height: 230mm;
     margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  body.printing-report #view-report .mindmap-print-container svg {
+  body.printing-report #view-report .mindmap-print-container svg.mindmap-print-source-hidden {
+    display: none !important;
+  }
+
+  body.printing-report #view-report .mindmap-print-container .mindmap-print-image {
+    display: block;
     width: auto;
     height: auto;
     max-width: 100%;
     max-height: 230mm;
     margin: 0 auto;
-    display: block;
+    object-fit: contain;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   body.printing-report #view-report .bilingual-grid {
