@@ -240,22 +240,23 @@
 - `analysis_started = false`
 
 這表示請求資料已通過驗證，但尚未開始 AI 分析，也尚未產生報告。
+
 ---
 
 ## 本機快速啟動指南（上台展示用）
 
 ### 1. 啟動本機 Ollama 模型服務（終端機視窗 1）
-`ash
+```bash
 ollama serve
-`
-*(註：若顯示 ind: Only one usage of each socket address，代表 Ollama 已在背景自動啟動，可略過此步。)*
+```
+*(註：若顯示 `bind: Only one usage of each socket address`，代表 Ollama 已在背景自動啟動，可略過此步。)*
 
 ### 2. 啟動網頁應用程式伺服器（終端機視窗 2）
-`ash
+```bash
 uvicorn app.main:app --reload
-`
+```
 
 ### 3. 開啟操作介面
-先完成上述步驟 2 啟動伺服器後，再打開瀏覽器前往 http://127.0.0.1:8000 （建議按 Ctrl + F5 強制重新整理）。
+先完成上述步驟 2 啟動伺服器後，再打開瀏覽器前往 `http://127.0.0.1:8000` （建議按 `Ctrl + F5` 強制重新整理）。
 - **離線示範展示**：直接點擊頁面上的「載入示範文章」（無需等待模型運算）。
-- **本機即時分析**：確認狀態顯示 Ollama 就緒（qwen3.5:4b） 後上傳 PDF。
+- **本機即時分析**：確認狀態顯示 `Ollama 就緒（qwen3.5:4b）` 後上傳 PDF。
