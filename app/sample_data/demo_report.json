@@ -54,7 +54,7 @@
       ],
       "summary": {
         "statement_id": "outline_section_1_summary",
-        "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲商業中介者視為西方思想容器而非金融體系塑造者的意識形態。；作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制。；本文旨在說明恩戈約的沃約人及其卡孔戈鄰居如何在十八世紀捍衛自由貿易議程。",
+        "summary_tw": "作者論述，若不參與非洲統治者與商人塑造政策與動態的角色來理解自由貿易，將重現將非洲商業中介者視為西方思想容器而非金融體系塑造者的意識形態；作者發現，西中非統治者與經紀人將自由貿易視為向所有歐洲國家開放海港，同時維持對奴隸貿易的控制；本文旨在說明恩戈約的沃約人及其卡孔戈鄰居如何在十八世紀捍衛自由貿易議程。",
         "summary_original": "The author argues that understanding free trade without engaging African rulers and merchants risks reproducing ideologies that view African agents as receptacles of Western ideas rather than shapers of financial systems. The author finds that West Central African rulers and brokers conceived free trade as keeping seaports open to all European nations while maintaining control over commerce in enslaved Africans. The article aims to demonstrate how the Woyo people of Ngoyo and their neighbors from Kakongo defended free trade agendas in the eighteenth century.",
         "status": "supported",
         "source": "pdf_recognition",
@@ -231,7 +231,7 @@
       ],
       "summary": {
         "statement_id": "outline_section_4_summary",
-        "summary_tw": "本文描述了沃約權威與歐洲強權就貿易及要塞建設進行談判的歷史背景。；坎德奧主張沃約領袖僅因受砲艦外交的威嚇而同意要塞建設，而非出於自願同意。；自跨大西洋奴隸貿易興起以來，葡萄牙人將暴力作為與西非人互動的標準做法。",
+        "summary_tw": "本文描述了沃約權威與歐洲強權就貿易及要塞建設進行談判的歷史背景；坎德奧主張沃約領袖僅因受砲艦外交的威嚇而同意要塞建設，而非出於自願同意；自跨大西洋奴隸貿易興起以來，葡萄牙人將暴力作為與西非人互動的標準做法。",
         "summary_original": "The text describes the historical context of negotiations between Woyo authorities and European powers regarding trade and fort construction. Candeau argues that Woyo leaders agreed to fort construction only due to intimidation from cannon diplomacy rather than voluntary consent. The Portuguese used violence and hostage-taking as a standard practice in interactions with West Africans since the rise of the Atlantic slave trade.",
         "status": "supported",
         "source": "pdf_recognition",
@@ -306,7 +306,7 @@
       ],
       "summary": {
         "statement_id": "outline_section_5_summary",
-        "summary_tw": "法國與葡萄牙在沃約 - 科奇 - 法國聯盟擊敗葡萄牙後兩年簽署了和平條約。；關於自由貿易的戰爭揭示了卡賓達與馬萊姆博在跨大西洋奴隸貿易最繁榮世紀的重要性。；對恩戈約和卡孔戈統治者、經紀人和普通商人角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
+        "summary_tw": "法國與葡萄牙在沃約 - 科奇 - 法國聯盟擊敗葡萄牙後兩年簽署了和平條約；關於自由貿易的戰爭揭示了卡賓達與馬萊姆博在跨大西洋奴隸貿易最繁榮世紀的重要性；對恩戈約和卡孔戈統治者、經紀人和平民角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
         "summary_original": "Two years after the Woyo-Kotchi-French coalition's victory against the Portuguese, France and Portugal signed a treaty of peace. The war over free trade reveals the importance of Cabinda and Malembo during the busiest century of the Atlantic slave trade. The examination of Woyo and Kotchi rulers' roles allows understanding how West Central Africans shaped merchant capitalism in the eighteenth century.",
         "status": "supported",
         "source": "pdf_recognition",
@@ -354,7 +354,7 @@
         },
         {
           "statement_id": "outline_section_5_subtopic_3",
-          "summary_tw": "對恩戈約和卡孔戈統治者、經紀人和普通商人角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
+          "summary_tw": "對恩戈約和卡孔戈統治者、經紀人和平民角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
           "summary_original": "The examination of Woyo and Kotchi rulers' roles allows understanding how West Central Africans shaped merchant capitalism in the eighteenth century.",
           "status": "supported",
           "source": "pdf_recognition",
@@ -489,7 +489,7 @@
     {
       "finding_id": "key_point_3",
       "topic": "French primary sources used in the article do not corroborate Thornton's statement about Soyo's dominance.",
-      "topic_tw": "本文所使用的法國一級來源並未證實湯森關於蘇沃統治的說法。",
+      "topic_tw": "本文所使用的法國一級來源並未證實Thornton關於Soyo統治的說法。",
       "statement": {
         "statement_id": "key_point_statement_3",
         "summary_tw": "本文所使用的法國一級來源並未證實 Thornton 關於 Soyo 統治的說法。",
@@ -579,10 +579,10 @@
     {
       "finding_id": "key_point_8",
       "topic": "Marigny's operation succeeded due to assistance from hundreds of Woyo and Kotchi men, supported by vessels and ammunition, which outnumbered Portuguese subjects, though disease also contributed to the Portuguese defeat.",
-      "topic_tw": "馬里尼的行動之所以成功，是因為數百名恩戈約和卡孔戈男子的協助，他們擁有船隻和彈藥，人數超過一千名葡萄牙臣民，但疾病也促成了葡萄牙的敗北。",
+      "topic_tw": "馬里尼的行動之所以成功，是因為數百名沃約和科奇男子的協助，他們擁有船隻和彈藥，人數多於這 1,000 名葡萄牙屬民，但疾病也促成了葡萄牙的敗北。",
       "statement": {
         "statement_id": "key_point_statement_8",
-        "summary_tw": "馬里尼的行動之所以成功，是因為數百名恩戈約和卡孔戈男子的協助，他們擁有船隻和彈藥，人數超過一千名葡萄牙臣民，但疾病也促成了葡萄牙的敗北。",
+        "summary_tw": "馬里尼的行動之所以成功，是因為數百名沃約和科奇男子的協助，他們擁有船隻和彈藥，人數多於這 1,000 名葡萄牙屬民，但疾病也促成了葡萄牙的敗北。",
         "summary_original": "Marigny's operation succeeded due to assistance from hundreds of Woyo and Kotchi men, supported by vessels and ammunition, which outnumbered Portuguese subjects, though disease also contributed to the Portuguese defeat.",
         "status": "supported",
         "source": "pdf_recognition",
@@ -602,7 +602,7 @@
   },
   "conclusion": {
     "statement_id": "conclusion",
-    "summary_tw": "對恩戈約和卡孔戈統治者、經紀人和普通商人角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
+    "summary_tw": "對恩戈約和卡孔戈統治者、經紀人和平民角色與行動的檢視，有助於我們更好地理解十八世紀西中非人如何塑造商人資本主義。",
     "summary_original": "The examination of Woyo and Kotchi rulers' roles allows understanding how West Central Africans shaped merchant capitalism in the eighteenth century.",
     "status": "supported",
     "source": "pdf_recognition",
