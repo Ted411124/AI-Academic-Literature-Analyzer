@@ -99,15 +99,13 @@
 
 ---
 
-## 🚀 本機啟動與手機瀏覽操作指南（上台展示用）
+## 本機啟動與手機瀏覽操作指南（上台前直接照做）
 
-本系統採用 **FastAPI（本機網頁伺服器）** 搭配 **Cloudflare Tunnel（免費臨時通道）**，零成本、免註冊帳號，即可讓台下觀眾使用手機（4G / 5G / Wi-Fi 皆可）直接開啟網頁。
+### 一鍵同時啟動全部服務（只貼這一段）
 
-> ⚠️ **重要提醒：** 展示期間，以下開啟的 **PowerShell 視窗都必須保持開啟**（可縮小放旁邊），且電腦請勿蓋上螢幕或進入睡眠模式。
+先關掉電腦上所有舊的 PowerShell 視窗，再打開**一個**新的 PowerShell 視窗，整段貼上並按 `Enter`（會自動同時幫你開好本機 AI 模型、網頁伺服器與手機公開網址）：
 
-### 步驟 1：啟動本機網頁伺服器（第 1 個視窗）
-
-1. 開啟一個新的 **Windows PowerShell** 視窗。
-2. 貼上以下指令進入專案資料夾並按 `Enter`：
-   ```powershell
-   cd "C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"
+```powershell
+Start-Process powershell -ArgumentList '-NoExit','-Command','ollama serve'
+Start-Process powershell -ArgumentList '-NoExit','-Command','cd "C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"; uvicorn app.main:app --host 0.0.0.0 --port 8000'
+Start-Process powershell -ArgumentList '-NoExit','-Command','cloudflared tunnel --url [http://127.0.0.1:8000](http://127.0.0.1:8000)'
