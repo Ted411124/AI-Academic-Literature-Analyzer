@@ -1,6 +1,113 @@
+# AI 學術文獻分析與雙語心智圖生成系統
+
+## AI Academic Literature Analyzer & Bilingual Mind Map Generator
+
+[![Python Version](https://img.shields.io/badge/Python-3.13%2B-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
+[![Local Model](https://img.shields.io/badge/Ollama-qwen3.5%3A4b-purple.svg)](https://ollama.com/)
+[![Target Cost](https://img.shields.io/badge/Target%20Cost-NT%240-orange.svg)]()
+
+> 一套專為學術文獻閱讀與研究整理設計的輔助分析系統。以 **原文封閉式分析（Closed-Domain Grounded Analysis）** 為核心原則，要求 AI 僅根據使用者上傳的 PDF 擷取、整理、摘要及比較研究內容，不自行補充外部知識。分析結果整合 **PDF 實體頁碼、原文引句與來源依據驗證機制**，並以原文語言及繁體中文呈現雙語報告與階層式互動心智圖。
+
+**目前版本：v0.1.0。** 已完成本機 Ollama 即時分析、離線示範展示模式、雙語報告、Markmap 階層式心智圖與 PDF/PNG 匯出功能。
+
+---
+
+## 專案簡介 (Introduction)
+
+閱讀外文學術文獻往往需要大量時間。尤其當研究者手上有多篇外文論文，卻必須在有限時間內判斷哪些文獻真正符合報告主題時，逐頁閱讀可能造成相當大的負擔。
+
+一般通用型 AI 工具雖然能快速摘要，但也可能出現過度推論、補充原文未提及的資訊，以及遺失原文出處等問題。
+
+本系統透過 PDF 文字擷取、結構化分析、來源依據驗證與雙語呈現，協助使用者更有效率地理解學術文獻。
+
+### 核心設計理念
+
+1. **原文封閉式分析**：AI 僅根據上傳的 PDF 執行內容擷取、摘要、整理、翻譯及主題相關性比較，不自行補充外部背景知識。原文未提及的資訊標示為 `【原文未提及】`，無法辨識的內容則標示為 `【無法辨識】`。
+
+2. **實體頁碼追溯**：以 PDF 實際檔案頁碼（1、2、3……）作為來源定位依據，不將期刊印刷頁碼與 PDF 實體頁碼混淆。
+
+3. **來源依據與引註驗證機制**：重要論點會對應原文引句及 PDF 實體頁碼，並透過後端驗證器 `analysis_validator.py` 核對來源依據。未通過驗證的內容會被攔截，避免未經驗證的資料直接寫入報告。
+
+4. **動態雙語適配**：
+   - 英文論文：英文原文＋繁體中文。
+   - 日文論文：日文＋繁體中文。
+   - 簡體中文論文：簡體中文＋繁體中文。
+   - 繁體中文論文：僅呈現繁體中文，避免重複欄位。
+
+5. **降低輸出波動與專有名詞忠實原則**：本機推論採用 `temperature: 0.0` 與 `seed: 42` 等設定，降低輸出波動，並加入動態詞彙表與專有名詞處理規則，降低地名與族群名稱誤譯的風險。
+
+6. **結構化報告與心智圖**：將全文概述、章節大綱、研究背景、研究目的、研究方法、核心論點、研究發現、研究結論及重要引句整理成雙語報告與三層階層式心智圖。
+
+7. **零 API 費用的本機運行**：採用本機 Ollama（`qwen3.5:4b`）進行 AI 推論，不需要購買 API 額度或綁定信用卡。同時內建靜態示範展示模式（Demo Mode），支援不使用 AI 模型的展示。
+
+---
+
+## 系統功能狀態 (System Status)
+
+### 已完成 (Completed)
+
+- [x] **正式需求規格書**：建立 `PROJECT_SPEC.md`。
+- [x] **FastAPI 核心架構**：後端主程式 `app/main.py`、組態 `app/config.py` 與 Pydantic 資料模型 `app/models/schemas.py`。
+- [x] **PDF 文字擷取與清理引擎**：使用 PyMuPDF（fitz）擷取數位原生 PDF，支援 1-based 實體頁碼、格式檢查、拒絕無文字掃描檔、`document_id` 隔離與 TTL 暫存清理。
+- [x] **PDF 基本資料辨識與確認流程**：從前兩頁最多 8,000 字元辨識標題、作者、年份與語言，支援使用者確認、修改或略過。
+- [x] **本機 Ollama 即時分析引擎**：整合 `qwen3.5:4b`（`app/services/ollama_service.py`），支援長文分段萃取、逐字引句復原、動態詞彙表與雙語報告組裝。
+- [x] **來源依據驗證與原子存檔**：保存前透過 `analysis_validator.py` 核對 `EvidenceRef` 與實體頁碼，並以原子寫入（`.tmp` + `os.replace`）降低檔案寫入中斷造成的損毀風險。
+- [x] **完整雙語報告與 Markmap 心智圖**：網頁端呈現雙語對照報告、原文證據框與可互動三層雙語心智圖。
+- [x] **PDF 與 PNG 匯出**：支援瀏覽器「另存為 PDF」及心智圖 PNG 圖片匯出下載。
+- [x] **離線示範展示模式（Demo Mode）**：內建預先審核完成的靜態示範報告 `demo_report.json`，前端與匯出檔案均標示為「示範展示模式」，不消耗 AI 推論資源。
+- [x] **自動化測試套件**：共 199 項 pytest 測試（198 passed、1 expected xfail）。
+
+### 未來規劃 (Future Work)
+
+- [ ] 評估符合零預算需求之雲端部署方案（如 Hugging Face Spaces 等）。
+- [ ] 進一步優化雙欄排版 PDF 的閱讀順序解析。
+
+---
+
+## PDF 上傳與文字擷取規格 (PDF Processing Specs)
+
+| 項目 | 規格 |
+|---|---|
+| 支援文件 | 數位原生、具有可選取文字的學術論文 PDF |
+| 不支援文件 | 純圖片掃描檔、影印照片 PDF（第一版不含 OCR） |
+| 單一 PDF 大小 | 預設最多 10 MB（可透過 `MAX_FILE_SIZE_MB` 調整） |
+| 單一 PDF 頁數 | 最多 50 頁（可透過 `MAX_PAGES` 調整） |
+| 支援語言 | 英文、日文、繁體中文、簡體中文 |
+
+---
+
+## 動態雙語呈現規則 (Bilingual Output)
+
+| PDF 原始語言 | 輸出方式 |
+|---|---|
+| 英文 | 英文＋繁體中文 |
+| 日文 | 日文＋繁體中文 |
+| 簡體中文 | 簡體中文＋繁體中文 |
+| 繁體中文 | 繁體中文單一呈現 |
+
+---
+
+## API 路由清單 (API Endpoints)
+
+| 方法 | 路由端點 | 功能說明 | 狀態 |
+|---|---|---|---|
+| `GET` | `/` | 系統首頁（Web 操作介面） | 已實作 |
+| `GET` | `/api/health` | 服務健康檢查 | 已實作 |
+| `GET` | `/api/info` | 系統規格及限制資訊 | 已實作 |
+| `GET` | `/api/ollama/status` | 檢查本機 Ollama 服務與模型就緒狀態 | 已實作 |
+| `POST` | `/api/documents/upload` | 上傳 PDF 並逐頁擷取文字 | 已實作 |
+| `GET` | `/api/documents/{document_id}` | 查詢文件基本處理資訊 | 已實作 |
+| `GET` | `/api/documents/{document_id}/pages` | 取得逐頁原文及實體頁碼 | 已實作 |
+| `POST` | `/api/analysis` | 執行本機 Ollama 文獻分析並驗證回傳報告 | 已實作 |
+| `GET` | `/api/demo/report` | 載入預先準備的靜態示範報告（不呼叫 AI） | 已實作 |
+| `GET` | `/api/reports/{report_id}` | 取得已驗證保存的分析報告 | 已實作 |
+
+---
+
 # 本機啟動與公開網頁操作指南
 
-**本章節是上台報告前的實際操作手冊。請按照順序操作，即可讓自己的筆電啟動 AI 模型、網站及公開連線。**
+**本章節是上台報告前的實際操作手冊。每次準備展示時，只需要開啟 PowerShell，貼上一段啟動指令並按下 Enter，即可自動確認並啟動所需服務。**
 
 本系統使用自己的 Windows 筆電執行 AI 模型與網站，再透過 Tailscale Funnel 提供固定的公開 HTTPS 網址。
 
@@ -32,8 +139,6 @@
 
 ## 二、固定公開網址
 
-<badge color="success">目前已完成設定及外網測試</badge>
-
 本系統目前使用的固定公開網址：
 
 **https://laptop-3ljkbob2.tail22f757.ts.net/**
@@ -53,7 +158,7 @@
 - [ ] 筆電已接上電源。
 - [ ] Windows 沒有進入睡眠或休眠。
 - [ ] Ollama 已經安裝。
-- [ ] `qwen3.5:4b` 模型已經下載。
+- [ ] `qwen3.5:4b` 模型已經下載，或電腦可以在需要時下載。
 - [ ] Tailscale 已經安裝並登入。
 - [ ] Tailscale Funnel 已經完成公開授權。
 - [ ] 專案資料夾及 `.venv` 虛擬環境仍然存在。
@@ -64,154 +169,263 @@
 C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統
 ```
 
-## 四、第一步：啟動 Ollama AI 模型
+## 四、一鍵啟動全部服務
 
-Ollama 負責執行本機 AI 模型。沒有正常運作的 Ollama，即時 AI 文獻分析就無法執行。
+**這是每次上台前主要需要執行的步驟。正常情況下，不需要再分別開啟 Ollama、FastAPI 或 Tailscale Funnel。**
 
-### 步驟 1：開啟 Ollama
+### 步驟 1：開啟 PowerShell
 
-1. 按下 Windows 鍵。
-2. 搜尋 `Ollama`。
-3. 如果 Ollama 尚未執行，從開始功能表開啟 Ollama。
-4. 等待 Ollama 啟動。
-
-如果 Ollama 已經在 Windows 背景執行，就不需要重複開啟。
-
-### 步驟 2：確認模型存在
-
-1. 按下 Windows 鍵。
+1. 按下鍵盤上的 Windows 鍵。
 2. 搜尋 `PowerShell`。
 3. 開啟 Windows PowerShell。
-4. 輸入：
+
+### 步驟 2：複製以下完整指令
+
+將以下整段程式碼完整複製，貼到 PowerShell，然後按下 Enter。
 
 ```powershell
-ollama list
-```
+# ==========================================
+# AI Academic Literature Analyzer
+# 一鍵啟動 Ollama、FastAPI 與 Tailscale Funnel
+# ==========================================
 
-5. 按下 Enter。
+$ErrorActionPreference = "Stop"
 
-確認清單中有：
+$projectPath = "$HOME\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"
+$pythonPath = Join-Path $projectPath ".venv\Scripts\python.exe"
+$publicUrl = "https://laptop-3ljkbob2.tail22f757.ts.net/"
 
-```text
-qwen3.5:4b
-```
+Write-Host "`n==========================================" -ForegroundColor Cyan
+Write-Host " AI 學術文獻分析與雙語心智圖生成系統" -ForegroundColor Cyan
+Write-Host " 一鍵啟動程序" -ForegroundColor Cyan
+Write-Host "==========================================`n" -ForegroundColor Cyan
 
-如果有看到，代表模型已經安裝。
+# 1. 確認專案資料夾及 Python 虛擬環境
 
-### 步驟 3：確認 Ollama 正常運作
+Write-Host "[1/4] 確認專案環境..." -ForegroundColor Yellow
 
-輸入：
+if (!(Test-Path $projectPath)) {
+    Write-Host "找不到專案資料夾：" -ForegroundColor Red
+    Write-Host $projectPath
+    return
+}
 
-```powershell
-Invoke-RestMethod http://127.0.0.1:11434/api/tags
-```
+if (!(Test-Path $pythonPath)) {
+    Write-Host "找不到專案 Python 虛擬環境，請確認 .venv 是否存在。" -ForegroundColor Red
+    return
+}
 
-如果能取得模型清單，代表 Ollama API 可以正常回應。
+Write-Host "專案環境確認完成。" -ForegroundColor Green
 
-**完成標準：** 找得到 `qwen3.5:4b`，而且 Ollama API 可以正常回應。
+# 2. 確認並啟動 Ollama
 
-## 五、第二步：啟動 FastAPI 網站
+Write-Host "`n[2/4] 確認 Ollama 與 AI 模型..." -ForegroundColor Yellow
 
-### 步驟 1：開啟另一個 PowerShell 視窗
+if (!(Get-Command ollama -ErrorAction SilentlyContinue)) {
+    Write-Host "找不到 Ollama 指令，請確認 Ollama 已經安裝。" -ForegroundColor Red
+    return
+}
 
-保留剛才的視窗，再開啟一個新的 Windows PowerShell。
+$ollamaReady = $false
 
-### 步驟 2：進入專案資料夾
+try {
+    Invoke-RestMethod "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null
+    $ollamaReady = $true
+}
+catch {
+    Write-Host "Ollama 尚未啟動，正在嘗試開啟..." -ForegroundColor Yellow
 
-複製以下指令：
+    Start-Process powershell.exe -ArgumentList @(
+        "-NoExit",
+        "-Command",
+        "ollama serve"
+    )
 
-```powershell
-cd "C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"
-```
+    for ($i = 0; $i -lt 15; $i++) {
+        Start-Sleep -Seconds 2
 
-按下 Enter。
+        try {
+            Invoke-RestMethod "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null
+            $ollamaReady = $true
+            break
+        }
+        catch {
+            # 繼續等待 Ollama 啟動
+        }
+    }
+}
 
-### 步驟 3：啟動網站
+if (!$ollamaReady) {
+    Write-Host "Ollama 啟動失敗，請檢查 Ollama 服務。" -ForegroundColor Red
+    return
+}
 
-複製以下指令：
+Write-Host "Ollama 已正常運作。" -ForegroundColor Green
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+# 確認模型是否存在
 
-按下 Enter。
+$models = ollama list | Out-String
 
-### 步驟 4：確認網站啟動成功
+if ($models -notmatch "qwen3\.5:4b") {
+    Write-Host "找不到 qwen3.5:4b，正在下載模型..." -ForegroundColor Yellow
 
-如果成功，PowerShell 會顯示類似：
+    ollama pull qwen3.5:4b
 
-```text
-Uvicorn running on http://127.0.0.1:8000
-```
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "模型下載失敗，請檢查網路及 Ollama 狀態。" -ForegroundColor Red
+        return
+    }
+}
 
-這代表網站已經開始運作。
+Write-Host "qwen3.5:4b 模型已準備完成。" -ForegroundColor Green
 
-**注意：** 這個 PowerShell 視窗必須保持開啟，不要按下 `Ctrl + C`，也不要直接關閉。
+# 3. 確認並啟動 FastAPI
 
-### 步驟 5：測試本機網站
+Write-Host "`n[3/4] 確認 FastAPI 網頁伺服器..." -ForegroundColor Yellow
 
-在筆電瀏覽器輸入：
+$webReady = $false
 
-```text
-http://127.0.0.1:8000/
-```
+try {
+    $response = Invoke-WebRequest "http://127.0.0.1:8000/" -UseBasicParsing -TimeoutSec 3
+    if ($response.StatusCode -eq 200) {
+        $webReady = $true
+    }
+}
+catch {
+    $webReady = $false
+}
 
-如果看到系統首頁，就代表 FastAPI 已正常啟動。
+if (!$webReady) {
+    Write-Host "FastAPI 尚未啟動，正在開啟網站..." -ForegroundColor Yellow
 
-## 六、第三步：啟動 Tailscale Funnel 公開網址
+    $startCommand = "Set-Location -LiteralPath '$projectPath'; & '$pythonPath' -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
 
-### 步驟 1：開啟第三個 PowerShell 視窗
+    Start-Process powershell.exe -ArgumentList @(
+        "-NoExit",
+        "-Command",
+        $startCommand
+    )
 
-保留 Ollama 與 FastAPI 的服務，再開啟一個新的 Windows PowerShell。
+    for ($i = 0; $i -lt 20; $i++) {
+        Start-Sleep -Seconds 2
 
-### 步驟 2：確認 Tailscale 已連線
+        try {
+            $response = Invoke-WebRequest "http://127.0.0.1:8000/" -UseBasicParsing -TimeoutSec 3
 
-輸入：
+            if ($response.StatusCode -eq 200) {
+                $webReady = $true
+                break
+            }
+        }
+        catch {
+            # 繼續等待 FastAPI 啟動
+        }
+    }
+}
 
-```powershell
+if (!$webReady) {
+    Write-Host "FastAPI 啟動失敗，請檢查網站伺服器視窗。" -ForegroundColor Red
+    return
+}
+
+Write-Host "FastAPI 網頁已正常運作。" -ForegroundColor Green
+
+# 4. 確認並啟動 Tailscale Funnel
+
+Write-Host "`n[4/4] 確認 Tailscale Funnel..." -ForegroundColor Yellow
+
+if (!(Get-Command tailscale -ErrorAction SilentlyContinue)) {
+    Write-Host "找不到 Tailscale 指令，請確認 Tailscale 已經安裝。" -ForegroundColor Red
+    return
+}
+
 tailscale status
-```
 
-按下 Enter。
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Tailscale 尚未正常連線，請確認已登入帳號。" -ForegroundColor Red
+    return
+}
 
-確認自己的筆電裝置處於 Connected 狀態。
+Write-Host "`n正在啟動 Tailscale Funnel..." -ForegroundColor Yellow
 
-### 步驟 3：啟動公開網址
-
-輸入：
-
-```powershell
 tailscale funnel --bg 8000
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Funnel 啟動失敗，請檢查 Tailscale 設定或公開授權狀態。" -ForegroundColor Red
+    return
+}
+
+# 顯示最終結果
+
+Write-Host "`n==========================================" -ForegroundColor Green
+Write-Host " 所有啟動指令已完成" -ForegroundColor Green
+Write-Host "==========================================" -ForegroundColor Green
+
+Write-Host "`n筆電本機網址：" -ForegroundColor Cyan
+Write-Host "http://127.0.0.1:8000/" -ForegroundColor White
+
+Write-Host "`n固定公開網址：" -ForegroundColor Cyan
+Write-Host $publicUrl -ForegroundColor Green
+
+Write-Host "`nFunnel 狀態：" -ForegroundColor Cyan
+tailscale funnel status
+
+Write-Host "`n請使用手機行動網路開啟上述公開網址，確認外部連線正常。" -ForegroundColor Yellow
+
+Write-Host "`n注意：請保持 FastAPI 服務正常執行，勿關閉其 PowerShell 視窗。" -ForegroundColor Yellow
 ```
 
-按下 Enter。
+### 步驟 3：等待自動啟動完成
 
-成功時，應該會看到：
+執行後，程式會自動處理以下工作：
+
+| 項目 | 自動處理內容 |
+|---|---|
+| 專案環境 | 確認專案資料夾及 Python 虛擬環境 |
+| Ollama | 確認服務是否運作，必要時嘗試啟動 |
+| AI 模型 | 確認 `qwen3.5:4b` 是否存在，必要時下載 |
+| FastAPI | 確認網站是否已經啟動，必要時自動開啟 |
+| Tailscale | 確認裝置連線狀態 |
+| Funnel | 啟動固定公開網址 |
+
+如果某項服務原本已經正常運作，程式會優先使用現有服務，不需要重複啟動。
+
+如果模型尚未下載，程式會嘗試下載 `qwen3.5:4b`。第一次下載可能需要等待較長時間。
+
+**注意：**
+
+- 一鍵啟動程序會另外開啟 FastAPI 的 PowerShell 視窗。
+- 如果 Ollama 原本沒有運作，也可能另外開啟 Ollama 的 PowerShell 視窗。
+- 請不要關閉正在執行 FastAPI 的視窗。
+- Tailscale Funnel 使用背景模式啟動，不需要一直停留在原本的 PowerShell 視窗。
+
+### 步驟 4：確認啟動結果
+
+啟動完成後，應該會看到固定公開網址：
 
 ```text
-Available on the internet:
-
 https://laptop-3ljkbob2.tail22f757.ts.net/
-|-- proxy http://127.0.0.1:8000
-
-Funnel started and running in the background.
 ```
 
-這代表公開 HTTPS 網址已經連接到筆電上的 FastAPI 網站。
-
-**注意：** 目前已經完成公開授權，正常情況下不需要再次授權。如果出現授權要求，請依照畫面提供的網址完成授權。
-
-## 七、第四步：確認公開網站正常
-
-### 步驟 1：確認本機網站
-
-開啟：
+筆電本機網址：
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-確認首頁正常顯示。
+接著使用筆電瀏覽器開啟本機網址，確認首頁正常顯示。
+
+## 五、確認公開網站正常
+
+### 步驟 1：確認公開首頁
+
+在手機或其他裝置的瀏覽器輸入：
+
+```text
+https://laptop-3ljkbob2.tail22f757.ts.net/
+```
+
+確認系統首頁正常顯示。
 
 ### 步驟 2：確認公開後端
 
@@ -233,23 +447,18 @@ https://laptop-3ljkbob2.tail22f757.ts.net/api/ollama/status
 
 確認 Ollama 與模型狀態正常。
 
-### 步驟 4：用手機測試
+### 步驟 4：用手機測試外部連線
 
 1. 拿出手機。
 2. 關閉手機 Wi-Fi。
 3. 使用行動網路。
 4. 開啟 Chrome、Safari 或其他瀏覽器。
-5. 輸入：
-
-```text
-https://laptop-3ljkbob2.tail22f757.ts.net/
-```
-
+5. 輸入固定公開網址。
 6. 確認系統首頁正常顯示。
 
 如果手機可以正常開啟，就代表公開網站已經能從外部網路連線。
 
-## 八、正式報告時如何展示
+## 六、正式報告時如何展示
 
 建議按照以下順序：
 
@@ -272,7 +481,7 @@ https://laptop-3ljkbob2.tail22f757.ts.net/
 
 **提醒：** 示範模式使用預先準備的資料，不代表剛剛即時分析了一篇論文。若要展示 AI 即時分析能力，請使用即時分析功能。
 
-## 九、常見問題與故障排除
+## 七、常見問題與故障排除
 
 ### 1. Ollama 無法執行
 
@@ -400,7 +609,7 @@ http://127.0.0.1:8000/api/ollama/status
 
 示範模式正常不代表即時 AI 分析一定正常，兩項功能需要分別確認。
 
-## 十、展示結束後如何關閉服務
+## 八、展示結束後如何關閉服務
 
 ### 步驟 1：停止公開網址
 
@@ -436,20 +645,17 @@ Ctrl + C
 
 確認不再需要執行的服務已經停止後，就可以關閉相關視窗。
 
-## 十一、關於關閉所有 PowerShell 視窗
+## 九、關於一鍵啟動與服務視窗
 
-這點非常重要：
+一鍵啟動指令會自動確認並啟動 Ollama、FastAPI 與 Tailscale Funnel，但三項服務的執行方式並不完全相同：
 
-- Tailscale Funnel 使用 `--bg` 啟動後，會在背景運作，不依賴原本的 PowerShell 視窗。
-- FastAPI 如果是在 PowerShell 前景執行，關閉該視窗通常會讓網站停止。
-- Ollama 如果由 Windows 背景服務執行，通常不受 PowerShell 視窗關閉影響。
-- 如果 Ollama 是在 PowerShell 前景執行，關閉該視窗也可能停止 Ollama。
+- Tailscale Funnel 使用 `--bg` 啟動後，會在背景運作。
+- FastAPI 會在另外開啟的 PowerShell 視窗中執行。
+- Ollama 如果原本已由 Windows 背景服務執行，就會直接使用；如果沒有，啟動程序會嘗試另外開啟 Ollama 服務。
 
-因此，**目前請不要直接關閉所有 PowerShell 視窗**。
+因此，**一鍵啟動不代表可以直接關閉所有 PowerShell 視窗**。展示期間請保持 FastAPI 服務正常運作。
 
-未來若要做到開機後只需雙擊一個啟動檔，就必須另外建立並測試 Windows 啟動腳本，確認三項服務都能依序正常啟動。
-
-## 十二、上台報告前最後檢查清單
+## 十、上台報告前最後檢查清單
 
 ### 筆電與網路
 
@@ -486,7 +692,7 @@ Ctrl + C
 - [ ] PDF 匯出功能可以正常使用。
 - [ ] PNG 匯出功能可以正常使用。
 
-## 十三、重要限制與安全提醒
+## 十一、重要限制與安全提醒
 
 1. **筆電必須保持開機**：AI 模型與網站都在自己的筆電執行，筆電關機、睡眠或休眠時，網站無法繼續提供服務。
 2. **網路必須保持連線**：筆電失去網際網路連線時，公開網址就無法正常使用。
