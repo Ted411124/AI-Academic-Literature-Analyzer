@@ -103,7 +103,8 @@
 
 ### 一鍵同時啟動全部服務（只貼這一段）
 
-先關掉電腦上所有舊的 PowerShell 視窗，再打開**一個**新的 PowerShell 視窗，整段貼上並按 `Enter`（會自動同時幫你開好本機 AI 模型、網頁伺服器與手機公開網址）：
+1. 先關掉電腦上所有舊的 PowerShell 視窗（避免連接埠衝突）。
+2. 打開**一個**新的 Windows PowerShell 視窗，整段複製貼上以下指令並按 `Enter`（會自動同時開好本機 AI 模型、網頁伺服器與手機公開網址）：
 
 ```powershell
 Start-Process powershell -ArgumentList '-NoExit','-Command','ollama serve'
