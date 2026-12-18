@@ -60,7 +60,7 @@
 
 ### 未來規劃 (Future Work)
 
-- [ ] 評估符合零預算需求之雲端部署方案（如 Hugging Face Spaces 等）。
+- [ ] 評估符合零預算需求之雲端部署方案。
 - [ ] 進一步優化雙欄排版 PDF 的閱讀順序解析。
 
 ---
@@ -105,287 +105,621 @@
 
 ---
 
-# 本機啟動與手機瀏覽操作指南
+# 本機啟動與公開網頁操作指南
 
-**上台報告前，請按照以下步驟操作。**
+**本章節是上台報告前的實際操作手冊。請按照順序操作，即可讓自己的筆電啟動 AI 模型、網站及公開連線。**
 
-本指南適用於已經完成專案安裝與設定的 Windows 電腦。
+本指南依照目前已設定完成的 Windows 筆電環境撰寫。
 
-啟動後會同時使用三項服務：
+## 一、先了解網站如何運作
 
-1. **Ollama**：負責在筆電上執行本機 AI 模型。
-2. **FastAPI**：負責啟動文獻分析系統網頁。
-3. **Cloudflare Tunnel**：產生手機也能開啟的公開網址。
+本系統不是架設在雲端主機上，而是由自己的筆電負責執行。
 
-不需要另外租用伺服器，也不需要購買 API 額度。
+啟動時會使用三項服務：
 
-## 一、啟動前確認
+1. **Ollama**：在筆電上執行 `qwen3.5:4b` AI 模型。
+2. **FastAPI**：啟動學術文獻分析系統網頁。
+3. **Tailscale Funnel**：將筆電上的網站公開到網際網路，讓教師能透過自己的手機或電腦瀏覽器開啟。
 
-請先確認：
+三者的關係如下：
 
-- 筆電已連上網路。
-- 專案資料夾仍位於 `OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統`。
-- 已經安裝 Python、Ollama 與 cloudflared。
-- 專案的 `.venv` 虛擬環境已經建立。
-- 已經安裝 `qwen3.5:4b` 模型。
+```text
+自己的 Windows 筆電
+│
+├── Ollama
+│   └── qwen3.5:4b
+│       └── 負責 AI 文獻分析
+│
+├── FastAPI
+│   └── http://127.0.0.1:8000
+│       └── 負責執行網站
+│
+└── Tailscale Funnel
+    └── 公開 HTTPS 網址
+        └── 讓教師從外部網路開啟網站
+```
 
-**注意：** 第一次啟動前，請先確認上述環境已經安裝完成。以下指令是用來啟動服務，不是重新安裝整個專案。
+**重要：** 網站雖然有公開網址，但真正負責分析 PDF 的 AI 模型仍然在自己的筆電上執行。因此，筆電必須保持開機、連接網路，而且不能進入睡眠或休眠狀態。
 
-## 二、一鍵啟動全部服務
+教師不需要安裝 Python、Ollama 或 Tailscale，也不需要加入自己的 Tailscale 網路，只需要使用瀏覽器。
 
-### 步驟 1：開啟 PowerShell
+---
 
-1. 按下鍵盤上的 Windows 鍵。
+## 二、正式啟動前的準備
+
+每次準備展示前，請先確認：
+
+- 筆電已經開機。
+- 筆電已經連接網際網路。
+- 筆電已接上電源，避免展示過程中電量不足。
+- Windows 沒有進入睡眠或休眠。
+- Ollama 已經安裝。
+- `qwen3.5:4b` 模型已經下載。
+- Tailscale 已經安裝並登入。
+- Tailscale Funnel 已經完成公開授權。
+- 專案資料夾及 `.venv` 虛擬環境仍然存在。
+
+本指南不需要重新安裝專案，也不需要重新下載 AI 模型。
+
+### 目前專案位置
+
+```text
+C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統
+```
+
+### 目前固定公開網址
+
+```text
+https://laptop-3ljkbob2.tail22f757.ts.net/
+```
+
+這是目前已經成功建立並經過手機行動網路測試的 Tailscale Funnel 網址。
+
+Tailscale Funnel 使用固定的裝置名稱及 tailnet 網域。若日後更換裝置、帳號或 Tailscale 設定，網址仍可能需要重新確認。
+
+---
+
+## 三、第一步：啟動 Ollama AI 模型
+
+Ollama 負責執行本機 AI 模型。沒有正常運作的 Ollama，即時 AI 文獻分析就無法執行。
+
+### 步驟 1：開啟 Ollama
+
+1. 按下 Windows 鍵。
+2. 在搜尋欄輸入 `Ollama`。
+3. 如果 Ollama 尚未執行，請從開始功能表開啟 Ollama。
+4. 等待 Ollama 啟動。
+
+如果 Ollama 已經在 Windows 背景執行，就不需要重複開啟。
+
+### 步驟 2：確認 AI 模型
+
+1. 按下 Windows 鍵。
 2. 搜尋 `PowerShell`。
 3. 開啟 Windows PowerShell。
-4. 確認沒有其他舊的專案伺服器或 Cloudflare Tunnel 正在執行。
-
-### 步驟 2：複製以下整段指令
-
-將以下程式碼完整複製，貼到 PowerShell，然後按下 Enter。
+4. 複製以下指令：
 
 ```powershell
-# 專案資料夾位置
-$projectPath = "$HOME\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"
-
-# 確認專案資料夾存在
-if (!(Test-Path $projectPath)) {
-    Write-Host "找不到專案資料夾，請確認專案位置。" -ForegroundColor Red
-    return
-}
-
-# 確認虛擬環境存在
-$pythonPath = Join-Path $projectPath ".venv\Scripts\python.exe"
-
-if (!(Test-Path $pythonPath)) {
-    Write-Host "找不到專案的 Python 虛擬環境，請先完成專案安裝。" -ForegroundColor Red
-    return
-}
-
-# 確認 Ollama 是否已經啟動
-Write-Host "`n[1/3] 正在確認 Ollama..." -ForegroundColor Cyan
-
-$ollamaReady = $false
-
-try {
-    Invoke-RestMethod "http://127.0.0.1:11434/api/tags" -TimeoutSec 3 | Out-Null
-    $ollamaReady = $true
-}
-catch {
-    Write-Host "Ollama 尚未啟動，正在開啟..." -ForegroundColor Yellow
-    Start-Process powershell -ArgumentList '-NoExit', '-Command', 'ollama serve'
-    Start-Sleep -Seconds 5
-
-    try {
-        Invoke-RestMethod "http://127.0.0.1:11434/api/tags" -TimeoutSec 5 | Out-Null
-        $ollamaReady = $true
-    }
-    catch {
-        Write-Host "Ollama 啟動失敗，請檢查 Ollama 是否已正確安裝。" -ForegroundColor Red
-        return
-    }
-}
-
-# 確認 AI 模型是否存在
-if (!$ollamaReady) {
-    Write-Host "Ollama 尚未就緒。" -ForegroundColor Red
-    return
-}
-
-Write-Host "Ollama 已經啟動。" -ForegroundColor Green
-
-Write-Host "`n正在確認 qwen3.5:4b 模型..." -ForegroundColor Cyan
-
-$models = ollama list | Out-String
-
-if ($models -notmatch 'qwen3\.5:4b') {
-    Write-Host "尚未找到模型，正在下載 qwen3.5:4b..." -ForegroundColor Yellow
-    ollama pull qwen3.5:4b
-
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "模型下載失敗，請檢查網路或 Ollama 狀態。" -ForegroundColor Red
-        return
-    }
-}
-
-Write-Host "AI 模型已經準備完成。" -ForegroundColor Green
-
-# 啟動 FastAPI 網頁伺服器
-Write-Host "`n[2/3] 正在啟動網頁伺服器..." -ForegroundColor Cyan
-
-Start-Process powershell -ArgumentList '-NoExit', '-Command', "Set-Location '$projectPath'; & '$pythonPath' -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
-
-Start-Sleep -Seconds 4
-
-# 確認 cloudflared 是否已安裝
-if (!(Get-Command cloudflared -ErrorAction SilentlyContinue)) {
-    Write-Host "找不到 cloudflared，請確認已經安裝並加入 PATH。" -ForegroundColor Red
-    return
-}
-
-# 啟動 Cloudflare Tunnel
-Write-Host "`n[3/3] 正在建立手機公開網址..." -ForegroundColor Cyan
-
-Start-Process powershell -ArgumentList '-NoExit', '-Command', 'cloudflared tunnel --url http://127.0.0.1:8000'
-
-Write-Host "`n====================================" -ForegroundColor Green
-Write-Host "系統啟動指令已送出！" -ForegroundColor Green
-Write-Host "請等待 Cloudflare 產生公開網址。" -ForegroundColor Yellow
-Write-Host "====================================" -ForegroundColor Green
+ollama list
 ```
 
-### 步驟 3：等待三個服務啟動
+5. 按下 Enter。
 
-執行後，電腦會自動開啟數個 PowerShell 視窗。
-
-請不要關閉這些視窗。
-
-各視窗的用途如下：
-
-| 服務 | 用途 |
-|---|---|
-| Ollama | 執行本機 AI 模型 |
-| FastAPI | 執行文獻分析系統 |
-| Cloudflare Tunnel | 提供手機連線網址 |
-
-如果電腦原本已經有 Ollama 在背景執行，程式會直接使用原本的服務，不會再重複啟動。
-
-如果電腦尚未下載 `qwen3.5:4b`，指令會先嘗試下載模型。第一次下載需要等待一段時間。
-
-## 三、取得手機可以開啟的網址
-
-### 步驟 1：找到 Cloudflare 視窗
-
-請找到剛剛自動開啟、負責執行 `cloudflared` 的 PowerShell 視窗。
-
-等待畫面出現類似以下內容：
+請確認畫面中有：
 
 ```text
-Your quick Tunnel has been created!
-https://example-name.trycloudflare.com
+qwen3.5:4b
 ```
 
-其中：
+如果有看到，代表模型已經安裝。
 
-`https://example-name.trycloudflare.com`
+如果沒有看到，先不要繼續啟動網站，必須先確認模型是否存在及安裝狀態。
 
-就是你的手機公開網址。
+### 步驟 3：確認 Ollama 可以正常回應
 
-**注意：** 每次重新建立 Quick Tunnel，產生的網址可能不同，不能直接使用上一次的網址。
+在 PowerShell 輸入：
 
-### 步驟 2：使用手機開啟
+```powershell
+Invoke-RestMethod http://127.0.0.1:11434/api/tags
+```
 
-1. 複製 Cloudflare 顯示的完整 `https://` 網址。
-2. 打開手機的 Chrome、Safari 或其他瀏覽器。
-3. 將網址貼到網址列。
-4. 按下 Enter 或前往。
+如果能夠取得模型清單，代表 Ollama API 已經可以回應。
 
-成功後，就能直接使用手機瀏覽器開啟你的 AI 學術文獻分析系統。
-
-不需要讓手機安裝 Python、Ollama 或其他程式。
-
-## 四、上台展示時如何操作
-
-系統啟動後，可以依照以下順序展示：
-
-1. 先用筆電開啟系統首頁，確認網頁正常顯示。
-2. 用手機開啟 Cloudflare 公開網址，展示手機也能連線。
-3. 若要展示系統介面及預先準備的分析成果，可以選擇「示範展示模式（Demo Mode）」。
-4. 若要展示真正的 AI 文獻分析，請使用即時分析功能，上傳符合規格的 PDF。
-5. 等待本機 Ollama 執行分析。
-6. 展示雙語報告、原文引句、PDF 實體頁碼及互動式心智圖。
-7. 最後展示 PDF 與 PNG 匯出功能。
-
-### 示範模式與即時分析的差別
-
-| 項目 | 示範展示模式 | 即時 AI 分析 |
-|---|---|---|
-| 使用資料 | 預先準備的 `demo_report.json` | 使用者上傳的 PDF |
-| 是否呼叫 AI | 否 | 是 |
-| 是否需要 Ollama | 不需要進行 AI 推論 | 需要 |
-| 是否產生分析結果 | 載入預先準備的結果 | 即時分析產生結果 |
-| 主要用途 | 快速展示系統成果 | 展示實際分析功能 |
-
-**特別提醒：** 示範展示模式呈現的是預先準備的資料，不代表剛剛即時分析了一篇論文。若要證明 AI 即時分析能力，請使用即時分析模式。
-
-## 五、如果網頁打不開，怎麼辦？
-
-請依照以下順序檢查：
-
-### 情況 1：筆電本身就打不開網頁
-
-先在筆電瀏覽器輸入：
+也可以使用瀏覽器開啟：
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:11434
 ```
 
-如果無法開啟，請檢查 FastAPI 的 PowerShell 視窗是否出現錯誤訊息。
+但這個網址是本機 AI 服務，不是給教師使用的網站首頁。
 
-### 情況 2：筆電可以開啟，但手機不行
+**完成標準：** `ollama list` 能看到 `qwen3.5:4b`，而且 Ollama API 可以正常回應。
 
-請檢查：
+---
 
-1. Cloudflare 的 PowerShell 視窗是否仍然開啟。
-2. 網址是否為最新產生的 `trycloudflare.com` 網址。
-3. 手機是否能正常連上網際網路。
-4. 是否完整複製網址，沒有漏掉任何字元。
+## 四、第二步：啟動 FastAPI 網站
 
-### 情況 3：AI 分析無法執行
+接下來要啟動真正的網站服務。
 
-請確認：
+### 步驟 1：開啟另一個 PowerShell 視窗
 
-1. Ollama 服務仍然正常執行。
-2. 已經安裝 `qwen3.5:4b`。
-3. Ollama 的 PowerShell 視窗沒有出現錯誤。
-4. 電腦仍有足夠的記憶體與運算資源。
+請保留剛才的視窗，再開啟一個新的 Windows PowerShell。
 
-也可以在筆電瀏覽器開啟：
+### 步驟 2：進入專案資料夾
+
+複製以下指令：
+
+```powershell
+cd "C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"
+```
+
+按下 Enter。
+
+### 步驟 3：啟動網站
+
+複製以下指令：
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+按下 Enter。
+
+### 步驟 4：確認網站已經啟動
+
+如果成功，PowerShell 會顯示類似以下訊息：
+
+```text
+Uvicorn running on http://127.0.0.1:8000
+```
+
+這代表 FastAPI 網站已經開始運作。
+
+**注意：** 這個 PowerShell 視窗必須保持開啟。不要按下 `Ctrl + C`，也不要直接關閉視窗，否則網站服務可能停止。
+
+### 步驟 5：在筆電測試網站
+
+開啟筆電上的 Chrome，輸入：
+
+```text
+http://127.0.0.1:8000/
+```
+
+如果看到 AI 學術文獻分析與雙語心智圖生成系統首頁，就代表 FastAPI 已經正常啟動。
+
+也可以開啟：
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+查看 FastAPI API 文件。
+
+---
+
+## 五、第三步：啟動 Tailscale Funnel 公開網址
+
+FastAPI 目前只在自己的筆電上提供網站服務。
+
+接下來要透過 Tailscale Funnel，讓外部網路也能連線。
+
+### 步驟 1：開啟第三個 PowerShell 視窗
+
+保留 Ollama 與 FastAPI 的服務，再開啟一個新的 Windows PowerShell。
+
+### 步驟 2：確認 Tailscale 已經登入
+
+輸入：
+
+```powershell
+tailscale status
+```
+
+按下 Enter。
+
+如果能看到自己的筆電裝置資訊，且裝置處於 Connected 狀態，代表 Tailscale 已正常連線。
+
+### 步驟 3：啟動公開網址
+
+輸入：
+
+```powershell
+tailscale funnel --bg 8000
+```
+
+按下 Enter。
+
+如果成功，應該會看到類似以下訊息：
+
+```text
+Available on the internet:
+
+https://laptop-3ljkbob2.tail22f757.ts.net/
+|-- proxy http://127.0.0.1:8000
+
+Funnel started and running in the background.
+```
+
+這代表 Tailscale Funnel 已經把公開 HTTPS 網址連接到筆電上的 FastAPI 網站。
+
+**注意：** 目前已完成 Funnel 公開授權，因此正常情況下不需要再次授權。如果出現要求授權的網址，請先完成 Tailscale 網頁上的授權程序。
+
+---
+
+## 六、第四步：確認公開網站可以使用
+
+完成前三個步驟後，請依照以下順序確認。
+
+### 步驟 1：確認 FastAPI
+
+在筆電瀏覽器開啟：
+
+```text
+http://127.0.0.1:8000/
+```
+
+確認首頁正常顯示。
+
+### 步驟 2：確認後端健康狀態
+
+開啟：
+
+```text
+https://laptop-3ljkbob2.tail22f757.ts.net/api/health
+```
+
+如果能看到正常的 JSON 回應，代表公開網址可以連接 FastAPI。
+
+### 步驟 3：確認 Ollama 模型狀態
+
+開啟：
+
+```text
+https://laptop-3ljkbob2.tail22f757.ts.net/api/ollama/status
+```
+
+確認本機 AI 模型狀態正常。
+
+### 步驟 4：確認手機能夠連線
+
+1. 拿出手機。
+2. 關閉手機 Wi-Fi。
+3. 使用手機行動網路。
+4. 開啟手機瀏覽器。
+5. 輸入：
+
+```text
+https://laptop-3ljkbob2.tail22f757.ts.net/
+```
+
+6. 確認系統首頁正常顯示。
+
+如果手機可以正常開啟首頁，就代表公開網站已經能從外部網路連線。
+
+---
+
+## 七、第五步：上台報告時如何展示
+
+網站正常啟動後，可以依照以下順序展示。
+
+### 1. 展示系統首頁
+
+向教師介紹：
+
+- 系統的主要用途。
+- 支援的 PDF 文件規格。
+- 原文封閉式分析原則。
+- PDF 實體頁碼與來源依據驗證機制。
+
+### 2. 展示示範展示模式
+
+選擇網頁上的示範論文載入功能。
+
+示範模式會讀取預先準備好的 `demo_report.json`，不需要呼叫 Ollama 進行即時推論。
+
+適合用來快速展示：
+
+- 雙語學術分析報告。
+- 原文引句與頁碼。
+- 階層式心智圖。
+- PDF 匯出。
+- PNG 匯出。
+
+### 3. 展示即時 AI 分析
+
+如果要展示真正的 AI 文獻分析：
+
+1. 選擇符合規格的數位原生 PDF。
+2. 上傳 PDF。
+3. 等待系統擷取原文。
+4. 確認或略過文章基本資料。
+5. 選擇一般文獻分析或主題導向分析。
+6. 按下開始 AI 文獻分析。
+7. 等待 Qwen 3.5 4B 完成分析。
+8. 查看雙語報告與互動式心智圖。
+
+即時分析會使用筆電的運算資源，因此處理時間會受到 PDF 頁數、文字量及電腦效能影響。
+
+### 4. 展示手機遠端操作
+
+可以使用手機開啟相同的公開網址，展示系統不只可以在筆電使用，也能透過外部網路瀏覽。
+
+---
+
+## 八、常見問題與故障排除
+
+### 情況 1：`ollama list` 無法執行
+
+可能原因：
+
+- Ollama 尚未安裝。
+- Ollama 尚未啟動。
+- Windows 找不到 Ollama 指令。
+
+處理方式：
+
+1. 確認 Ollama 已經安裝。
+2. 從 Windows 開始功能表開啟 Ollama。
+3. 重新開啟 PowerShell。
+4. 再執行：
+
+```powershell
+ollama list
+```
+
+如果仍然無法執行，先確認 Ollama 是否正常安裝，不要繼續啟動網站。
+
+### 情況 2：找不到 `qwen3.5:4b`
+
+在 PowerShell 輸入：
+
+```powershell
+ollama list
+```
+
+確認模型是否存在。
+
+如果模型確實不存在，才需要重新下載：
+
+```powershell
+ollama pull qwen3.5:4b
+```
+
+模型下載完成後，再次執行 `ollama list` 確認。
+
+這個下載步驟需要網路，也可能花費較長時間，因此建議在正式報告前先確認模型已經存在。
+
+### 情況 3：FastAPI 無法啟動
+
+先確認目前 PowerShell 的位置是否正確。
+
+輸入：
+
+```powershell
+cd "C:\Users\User\OneDrive\Desktop\AI學術文獻分析與雙語心智圖生成系統"
+```
+
+接著確認：
+
+```powershell
+Test-Path ".\.venv\Scripts\python.exe"
+```
+
+如果結果是：
+
+```text
+True
+```
+
+代表虛擬環境中的 Python 執行檔存在。
+
+接著重新執行：
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+如果出現錯誤，請先保留錯誤訊息，不要自行刪除或修改專案檔案。
+
+### 情況 4：出現 8000 埠已被使用
+
+如果出現類似：
+
+```text
+Address already in use
+```
+
+代表 8000 埠可能已經有另一個 FastAPI 服務正在運作。
+
+先不要重複啟動第二個網站伺服器。
+
+可以在 PowerShell 輸入：
+
+```powershell
+Invoke-WebRequest http://127.0.0.1:8000/ -UseBasicParsing
+```
+
+如果能取得 HTTP 200 回應，代表原本的網站可能已經在運作。
+
+### 情況 5：Tailscale Funnel 無法啟動
+
+先輸入：
+
+```powershell
+tailscale status
+```
+
+確認 Tailscale 是否已連線。
+
+接著輸入：
+
+```powershell
+tailscale funnel status
+```
+
+確認 Funnel 設定。
+
+如果顯示沒有 Serve 設定，或公開連線尚未啟動，再執行：
+
+```powershell
+tailscale funnel --bg 8000
+```
+
+如果要求授權，請依照畫面提供的 Tailscale 網頁完成授權。
+
+### 情況 6：筆電能開啟網站，但手機無法開啟
+
+依序確認：
+
+1. 筆電是否仍然連接網際網路。
+2. FastAPI 是否仍在執行。
+3. Tailscale 是否仍然連線。
+4. Funnel 是否仍然開啟。
+5. 公開網址是否正確。
+
+也可以在筆電 PowerShell 執行：
+
+```powershell
+curl.exe -i https://laptop-3ljkbob2.tail22f757.ts.net/
+```
+
+如果出現：
+
+```text
+HTTP/1.1 200 OK
+```
+
+代表公開網址目前可以正常回應。
+
+### 情況 7：網站可以開啟，但 AI 分析失敗
+
+請先確認：
 
 ```text
 http://127.0.0.1:8000/api/ollama/status
 ```
 
-查看本機 Ollama 的服務與模型狀態。
+如果 Ollama 或模型沒有正常運作，請先排除本機 AI 服務問題。
 
-## 六、展示結束後如何關閉
-
-展示完成後，請依照以下順序關閉：
-
-1. 找到 Cloudflare Tunnel 的 PowerShell 視窗。
-2. 按下 `Ctrl + C`，停止公開網址服務。
-3. 找到 FastAPI 的 PowerShell 視窗。
-4. 按下 `Ctrl + C`，停止網頁伺服器。
-5. 如果是本次另外開啟的 Ollama 視窗，也可以按下 `Ctrl + C` 停止服務。
-
-如果 Ollama 原本就在 Windows 背景執行，不需要為了結束展示而強制關閉它。
-
-**注意：** 關閉 Cloudflare Tunnel 後，手機公開網址就無法繼續使用。
+如果示範模式正常，但即時分析失敗，不能因此認定整個網站都正常；即時分析仍需要另外確認 Ollama、模型及分析流程。
 
 ---
 
-## 七、上台前最後檢查清單
+## 九、展示結束後如何關閉服務
 
-建議在正式報告前，先完成以下確認：
+展示結束後，可以依照以下順序停止服務。
+
+### 1. 停止公開網址
+
+在執行 Tailscale Funnel 的 PowerShell 輸入：
+
+```powershell
+tailscale funnel --https=443 off
+```
+
+這會停止目前的 Funnel 公開服務。
+
+### 2. 停止 FastAPI
+
+找到執行 Uvicorn 的 PowerShell 視窗。
+
+按下：
+
+```text
+Ctrl + C
+```
+
+等待網站服務停止。
+
+### 3. 停止 Ollama
+
+如果 Ollama 是由本次展示另外開啟的 PowerShell 前景程序，可以在該視窗按下：
+
+```text
+Ctrl + C
+```
+
+如果 Ollama 原本是由 Windows 背景服務執行，就不需要為了結束展示而強制關閉它。
+
+### 4. 關閉 PowerShell
+
+確認不再需要執行的服務已經停止後，就可以關閉相關 PowerShell 視窗。
+
+---
+
+## 十、關於關閉所有 PowerShell 視窗
+
+這是正式展示前非常重要的一項注意事項。
+
+**Tailscale Funnel 使用 `--bg` 啟動後，可以在背景繼續運作；但 FastAPI 如果是在 PowerShell 前景執行，關閉該視窗通常就會停止網站。**
+
+因此：
+
+- 不要把「關閉所有 PowerShell 視窗」當成網站已經停止或仍然運作的判斷方式。
+- 不要在展示期間關閉執行 Uvicorn 的視窗。
+- 不要在展示期間關閉或停止 Ollama 服務。
+- 筆電進入睡眠、休眠或關機後，網站就無法繼續提供服務。
+
+目前這份指南採用逐項啟動的方式，尚未將所有服務整合成單一啟動檔。
+
+未來若要做到每次開機只需雙擊一個檔案，就必須另外建立並測試 Windows 啟動腳本，確認 Ollama、FastAPI 與 Tailscale 都能依序正常啟動。
+
+---
+
+## 十一、上台報告前最後檢查清單
+
+建議正式報告前至少提前 10～15 分鐘完成以下檢查。
+
+### 電腦與網路
 
 - [ ] 筆電已接上電源。
-- [ ] 筆電已連上穩定的網際網路。
-- [ ] Ollama 可以正常啟動。
-- [ ] `qwen3.5:4b` 模型已經下載完成。
-- [ ] FastAPI 網頁可以透過 `http://127.0.0.1:8000` 開啟。
-- [ ] Cloudflare 已成功產生 `trycloudflare.com` 公開網址。
-- [ ] 手機可以正常開啟公開網址。
+- [ ] 筆電已連接穩定的網際網路。
+- [ ] 筆電不會自動進入睡眠或休眠。
+- [ ] Tailscale 已經登入並連線。
+
+### AI 模型
+
+- [ ] Ollama 已經正常啟動。
+- [ ] `qwen3.5:4b` 已經安裝。
+- [ ] Ollama API 可以正常回應。
+
+### 網站服務
+
+- [ ] FastAPI 已經啟動。
+- [ ] `http://127.0.0.1:8000/` 可以正常開啟。
+- [ ] `/api/health` 可以正常回應。
+- [ ] `/api/ollama/status` 顯示模型狀態正常。
+
+### 公開連線
+
+- [ ] Tailscale Funnel 已經啟動。
+- [ ] 固定公開網址可以正常開啟。
+- [ ] 手機關閉 Wi-Fi 後仍能開啟公開網址。
+
+### 功能展示
+
 - [ ] 示範展示模式可以正常載入。
 - [ ] 即時 AI 分析功能可以正常使用。
-- [ ] PDF 與 PNG 匯出功能可以正常使用。
+- [ ] 雙語報告可以正常顯示。
+- [ ] 心智圖可以正常顯示。
+- [ ] PDF 匯出功能可以正常使用。
+- [ ] PNG 匯出功能可以正常使用。
 
-**最後提醒：**
+---
 
-正式上台前，建議至少提前 10～15 分鐘啟動所有服務，並用手機實際開啟一次公開網址。
+## 十二、重要限制與安全提醒
 
-展示期間請保持筆電開機、網路連線正常，並且不要關閉執行 Ollama、FastAPI 與 Cloudflare Tunnel 的 PowerShell 視窗。
+1. **筆電必須保持開機**：本系統的 AI 模型與網站都在自己的筆電上執行。筆電關機、睡眠或休眠時，外部使用者就無法正常使用網站。
 
-Cloudflare Quick Tunnel 是臨時公開網址，並非永久網址，也不保證服務永遠不中斷。請勿在公開展示期間上傳含有個人隱私或機密內容的文件。
+2. **網路必須保持連線**：筆電失去網際網路連線時，公開網址就無法正常提供服務。
+
+3. **本機 AI 模型需要運算資源**：即時分析會使用筆電的 CPU、GPU、記憶體等資源，分析速度可能因文件大小與電腦負載而有所不同。
+
+4. **公開網址不代表永久保證可用**：Tailscale Funnel 提供公開 HTTPS 連線，但服務仍可能受到網路、帳號、裝置狀態及服務政策影響。
+
+5. **注意公開服務安全**：公開網址可能讓其他人連線，因此不應上傳個人隱私、機密文件或未經授權的資料。正式長期使用前，仍應檢查上傳、報告存取及 API 的權限保護。
+
+6. **零 API 費用不代表沒有硬體及網路限制**：本系統使用本機模型，不需要購買 AI API 額度，但仍需要自己的筆電、電力及網際網路。
 
 ---
 
@@ -402,7 +736,7 @@ Cloudflare Quick Tunnel 是臨時公開網址，並非永久網址，也不保�
 | 前端心智圖 | Markmap |
 | 資料格式 | JSON |
 | 自動化測試 | Pytest |
-| 手機遠端連線 | Cloudflare Quick Tunnel |
+| 公開網頁連線 | Tailscale Funnel |
 
 ---
 
